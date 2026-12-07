@@ -3,323 +3,454 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#09090f">
-<meta name="description" content="Wrapped 2026 de Alex y Pineda: una historia interactiva creada a partir de sus exportaciones de Instagram y WhatsApp.">
-<title>Alex × Pineda — Chat Wrapped 2026</title>
+<meta name="theme-color" content="#100d1d">
+<meta name="description" content="Una edición especial de Wrapped para celebrar los momentos, detalles y pequeñas historias de Alex y Pineda durante 2026.">
+<title>Alex × Pineda — Nuestra historia 2026</title>
 <style>
-:root{--ink:#f7f5fb;--muted:#c6c1d1;--night:#09090f;--pink:#ff4e91;--lime:#d5ff55;--cyan:#55e8eb;--violet:#9d77ff;--orange:#ff9a53;--card:rgba(255,255,255,.09);--line:rgba(255,255,255,.16);--font:'Avenir Next','Segoe UI',Arial,sans-serif;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--night);color:var(--ink);font-family:var(--font)}body{overflow:hidden}.app{height:100svh;min-height:520px;display:grid;place-items:center;position:relative;isolation:isolate;background:radial-gradient(ellipse at 50% 0%,#272044 0%,#10101a 42%,#08080d 100%);overflow:hidden}.ambient{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}.ambient:before,.ambient:after{content:"";position:absolute;width:55vw;height:55vw;min-width:350px;min-height:350px;border-radius:50%;filter:blur(90px);opacity:.23;animation:drift 17s ease-in-out infinite alternate}.ambient:before{background:#8b42ff;top:-20%;left:-12%}.ambient:after{background:#ff427f;right:-18%;bottom:-30%;animation-delay:-6s}.grain{position:absolute;inset:0;opacity:.055;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
-.story{width:min(100vw,590px,calc(100svh * .5625));height:100svh;max-height:100svh;position:relative;overflow:hidden;background:#12111a;box-shadow:0 26px 100px #0009;border-inline:1px solid #ffffff10}.topbar{height:58px;position:absolute;z-index:40;top:0;left:0;right:0;padding:calc(10px + env(safe-area-inset-top)) 18px 8px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}.brand{font:500 10px var(--mono);letter-spacing:.18em;color:#ffffffb5;text-transform:uppercase}.top-actions{display:flex;gap:8px;pointer-events:auto}.micro-btn{border:1px solid #ffffff30;background:#100e1c75;color:#fff;padding:8px 10px;border-radius:999px;font:500 9px var(--mono);letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(14px);cursor:pointer}.micro-btn:hover{background:#ffffff24}.deck{position:absolute;inset:0}.slide{position:absolute;inset:0;visibility:hidden;opacity:0;transform:translateX(34px) scale(.985);transition:opacity .48s ease,transform .58s cubic-bezier(.2,.75,.2,1),visibility .48s;overflow:hidden;isolation:isolate}.slide.active{visibility:visible;opacity:1;transform:translateX(0) scale(1);z-index:2}.slide.exit-left{transform:translateX(-28px) scale(.985)}.slide:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--bg,linear-gradient(145deg,#211b39,#101019 60%,#1c142a))}.slide:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.42;pointer-events:none;background:radial-gradient(circle at var(--gx,82%) var(--gy,16%),var(--glow,#ff4e91) 0,transparent 37%)}.content{height:100%;overflow-y:auto;scrollbar-width:none;padding:82px 27px 122px;display:flex;flex-direction:column;justify-content:center;position:relative}.content::-webkit-scrollbar{display:none}.content.top{justify-content:flex-start;padding-top:94px}.content.center{text-align:center;align-items:center}.eyebrow{font:500 10px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--eyebrow,var(--lime));margin:0 0 17px;display:flex;align-items:center;gap:9px}.eyebrow:before{content:"";width:22px;height:1px;background:currentColor;opacity:.8}.eyebrow.centered{justify-content:center}.headline{font-size:clamp(2.8rem,10.8vw,5.7rem);line-height:.88;font-weight:700;letter-spacing:-.075em;margin:0;max-width:100%;text-wrap:balance}.headline .accent{color:var(--accent,var(--pink))}.subhead{font-size:clamp(14px,3.8vw,19px);line-height:1.4;color:#e4dfed;margin:20px 0 0;max-width:32ch}.bodycopy{font-size:13px;line-height:1.55;color:#ddd8e8;max-width:40ch}.muted{color:var(--muted)}.mono{font-family:var(--mono)}.huge-number{font-size:clamp(5.3rem,22vw,10rem);font-weight:700;letter-spacing:-.1em;line-height:.85;margin:8px 0 12px;font-variant-numeric:tabular-nums}.huge-number .comma{color:var(--accent,var(--lime))}.stat-label{font:500 10px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#ffffffb3}.footnote{font:400 9px var(--mono);line-height:1.5;color:#ffffff8c;max-width:46ch;margin-top:16px}.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff2c;background:#ffffff10;border-radius:999px;padding:9px 12px;font:500 9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#f6f2ff}.pill .dot{width:7px;height:7px;border-radius:50%;background:var(--accent,var(--lime));box-shadow:0 0 13px var(--accent,var(--lime))}.row{display:flex;gap:10px;align-items:center}.space{height:24px;flex:none}.mt-auto{margin-top:auto}.orb{position:absolute;border-radius:50%;pointer-events:none}.orb.one{width:230px;height:230px;right:-55px;top:18%;background:radial-gradient(circle at 35% 30%,#ff8cb8,#a43aff 58%,transparent 72%);filter:blur(1px);opacity:.68;animation:float 8s ease-in-out infinite}.orb.two{width:130px;height:130px;left:-45px;bottom:22%;border:1px solid #ffffff4d;box-shadow:inset 0 0 25px #ffffff18,0 0 35px #ffffff16;animation:spin 24s linear infinite}.orbit{position:absolute;width:260px;height:260px;border:1px solid #ffffff38;border-radius:50%;right:-70px;top:20%;transform:rotate(-28deg)}.orbit:before,.orbit:after{content:"";position:absolute;width:13px;height:13px;border-radius:50%;background:var(--lime);box-shadow:0 0 25px var(--lime)}.orbit:before{top:27px;left:35px}.orbit:after{right:12px;bottom:60px;background:var(--pink);box-shadow:0 0 25px var(--pink)}
+:root{
+  --night:#100d1d;--ink:#fffafc;--muted:#ded3e7;--soft:#bdb0ca;
+  --pink:#ff75a8;--lime:#d9ff70;--aqua:#7ce8e2;--violet:#b99aff;--gold:#ffd27b;
+  --line:rgba(255,255,255,.19);--glass:rgba(255,255,255,.10);
+  --ease:cubic-bezier(.19,1,.22,1);--mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --sans:Inter,"Avenir Next","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:var(--night);color:var(--ink);font-family:var(--sans)}
+body{overflow:hidden}
+button{font:inherit}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.app{height:100svh;min-height:540px;display:grid;place-items:center;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#33234d 0%,#171225 42%,#0c0a13 100%)}
+.ambient{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.blob{position:absolute;width:48vw;height:48vw;min-width:300px;min-height:300px;border-radius:50%;filter:blur(90px);opacity:.22;animation:drift 17s ease-in-out infinite alternate}
+.blob.one{background:#a84fff;left:-16%;top:-18%}.blob.two{background:#ff4e97;right:-18%;bottom:-25%;animation-delay:-7s}.blob.three{width:30vw;height:30vw;background:#47d9dc;left:46%;top:48%;opacity:.11;animation-delay:-4s}
+.grain{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E")}
+.story{width:min(100vw,620px,56.25svh);height:100svh;aspect-ratio:9/16;position:relative;overflow:hidden;background:#171225;box-shadow:0 28px 100px #0008;border:1px solid #ffffff12;border-radius:0}
+.topbar{position:absolute;z-index:50;top:0;left:0;right:0;padding:calc(12px + env(safe-area-inset-top)) 17px 10px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+.brand{font:600 9px var(--mono);letter-spacing:.17em;text-transform:uppercase;color:#ffffffb8;white-space:nowrap}
+.top-actions{display:flex;align-items:center;gap:7px;pointer-events:auto}
+.icon-btn{border:1px solid #ffffff28;background:#130f207c;color:white;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(12px);transition:transform .2s,background .2s}
+.icon-btn:hover{transform:translateY(-2px);background:#ffffff23}.icon-btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.progress{position:absolute;z-index:49;top:53px;left:17px;right:17px;display:flex;gap:4px;height:3px}
+.progress button{border:0;padding:0;height:3px;flex:1;border-radius:20px;background:#ffffff36;overflow:hidden;cursor:pointer}
+.progress button span{display:block;width:0;height:100%;background:#fff;border-radius:20px}
+.progress button.done span{width:100%}.progress button.current span{width:var(--progress,0%)}
+.deck{position:absolute;inset:0}
+.slide{position:absolute;inset:0;visibility:hidden;opacity:0;transform:translate3d(0,64px,0) scale(.985);transition:opacity .55s ease,transform .72s var(--ease),visibility .55s;overflow:hidden;isolation:isolate;--accent:var(--lime);--glow:var(--pink);--eyebrow:var(--lime)}
+.slide:before{content:"";position:absolute;inset:0;z-index:-3;background:var(--bg,linear-gradient(145deg,#302347,#171225 62%,#0d0b14))}
+.slide:after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(circle at var(--gx,84%) var(--gy,18%),var(--glow) 0,transparent 38%);opacity:.34}
+.slide.active{visibility:visible;opacity:1;transform:translate3d(0,0,0) scale(1);z-index:2}
+.slide.leaving{visibility:visible;opacity:0;transform:translate3d(0,-58px,0) scale(.985);z-index:3}
+.content{height:100%;overflow-y:auto;scrollbar-width:none;padding:91px 27px 112px;display:flex;flex-direction:column;justify-content:center;position:relative;overscroll-behavior:contain}
+.content::-webkit-scrollbar{display:none}.content.top{justify-content:flex-start;padding-top:96px}.content.center{text-align:center;align-items:center}
+.rise{opacity:0;transform:translate3d(0,38px,0) scale(.99);will-change:transform,opacity}
+.slide.active .rise{animation:riseUp .82s var(--ease) both;animation-delay:calc(130ms + var(--order,0)*95ms)}
+@keyframes riseUp{0%{opacity:0;transform:translate3d(0,42px,0) scale(.985);filter:blur(4px)}68%{opacity:1;filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+.eyebrow{font:600 9px var(--mono);letter-spacing:.19em;text-transform:uppercase;color:var(--eyebrow);margin:0 0 17px;display:flex;align-items:center;gap:9px}
+.eyebrow:before{content:"";width:22px;height:1px;background:currentColor;opacity:.85}.eyebrow.centered{justify-content:center}
+.headline{font-size:clamp(2.8rem,10vw,5.8rem);line-height:.91;font-weight:800;letter-spacing:-.075em;margin:0;max-width:100%;text-wrap:balance}
+.headline .accent{color:var(--accent)}
+.subhead{font-size:clamp(14px,3.7vw,18px);line-height:1.46;color:#efe5f4;margin:20px 0 0;max-width:34ch}
+.bodycopy{font-size:13px;line-height:1.62;color:#e1d8e8;max-width:43ch;margin:14px 0 0}
+.muted{color:var(--soft)}.mono{font-family:var(--mono)}
+.big-num{font-size:clamp(5rem,21vw,9.2rem);font-weight:800;letter-spacing:-.105em;line-height:.84;margin:12px 0 8px;font-variant-numeric:tabular-nums;color:var(--accent)}
+.stat-label{font:600 9px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#ffffffa5}
+.small-note{font:400 9px var(--mono);line-height:1.55;color:#ffffff8c;max-width:47ch;margin:16px 0 0}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff35;background:#ffffff10;border-radius:999px;padding:9px 12px;font:600 9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#fff}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px var(--accent)}
+.space{height:18px;flex:none}
 /* cover */
-.cover-title{font-size:clamp(4.3rem,19vw,8.9rem);line-height:.76;letter-spacing:-.105em;margin:15px 0 0;font-weight:700;position:relative;z-index:2}.cover-title span{display:block;color:var(--lime);font-style:italic;letter-spacing:-.11em}.cover-byline{font:500 10px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#ffffffb8;margin-top:28px}.cover-sticker{position:absolute;right:28px;top:41%;width:98px;height:98px;border-radius:50%;background:var(--pink);color:#190d20;display:grid;place-items:center;text-align:center;transform:rotate(12deg);font-size:12px;font-weight:700;line-height:1.05;box-shadow:0 15px 40px #ff4e9160;animation:bob 4s ease-in-out infinite}.cover-sticker b{font-size:22px}.cover-bottom{margin-top:auto;display:flex;align-items:end;justify-content:space-between;gap:15px}.start-btn{border:0;border-radius:999px;background:var(--lime);color:#17150b;font:700 12px var(--font);padding:16px 22px;cursor:pointer;box-shadow:0 9px 30px #d5ff5540;transition:transform .2s}.start-btn:hover{transform:translateY(-3px) scale(1.02)}.cover-date{font:400 9px var(--mono);line-height:1.55;color:#ffffff8f;text-align:right}
-/* stats */
-.stats-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:30px}.stat-card{border:1px solid #ffffff24;background:#ffffff0c;border-radius:19px;padding:16px 14px;min-width:0;backdrop-filter:blur(12px)}.stat-card .small{font:500 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ffffff9e}.stat-card .num{font-size:clamp(2.3rem,9vw,4.1rem);font-weight:700;letter-spacing:-.08em;line-height:1.05;margin:12px 0 4px}.stat-card .caption{font-size:11px;color:#ddd8e8}.duo-bar{height:16px;display:flex;overflow:hidden;border-radius:999px;background:#ffffff18;margin:20px 0 12px}.duo-bar span{height:100%;width:52%;background:var(--lime);transition:width 1s cubic-bezier(.2,.8,.2,1)}.duo-bar span+span{background:var(--pink);width:48%}.legend{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#ebe6f2}.legend b{font-family:var(--mono);font-size:11px}.chart{display:flex;flex-direction:column;gap:14px;margin-top:24px}.chart-row{display:grid;grid-template-columns:83px 1fr 48px;align-items:center;gap:10px}.chart-label{font:500 10px var(--mono);color:#e4dfeb}.track{height:9px;border-radius:20px;background:#ffffff17;overflow:hidden}.fill{height:100%;width:var(--w);background:var(--bar,var(--lime));border-radius:20px;transform-origin:left;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}.chart-val{text-align:right;font:500 10px var(--mono);color:#ffffffcf}.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:24px}.mini-box{padding:14px;border-radius:16px;border:1px solid #ffffff20;background:#ffffff0b}.mini-box .k{font:500 9px var(--mono);color:#ffffff8f;letter-spacing:.12em;text-transform:uppercase}.mini-box .v{font-size:clamp(1.5rem,6vw,2.3rem);font-weight:700;letter-spacing:-.06em;margin-top:6px}.mini-box .d{font-size:10px;color:#d4cede;margin-top:2px}
-/* track list */
-.rank-list{display:grid;gap:9px;margin-top:24px}.rank-item{display:grid;grid-template-columns:28px 1fr 48px;gap:10px;align-items:center;padding:11px 12px;border:1px solid #ffffff1c;background:#ffffff0b;border-radius:14px}.rank-num{font:500 12px var(--mono);color:var(--accent,var(--lime))}.rank-name{font-size:12px;font-weight:600}.rank-sub{font:400 8px var(--mono);color:#ffffff8b;text-transform:uppercase;letter-spacing:.08em;margin-top:3px}.rank-count{text-align:right;font:500 12px var(--mono);color:#fff}.split-card{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}.split-person{padding:15px;border-radius:18px;background:#ffffff0d;border:1px solid #ffffff20;min-width:0}.avatar{width:38px;height:38px;border-radius:14px;display:grid;place-items:center;font-weight:700;font-size:17px;color:#101018;background:var(--avatar,var(--lime));margin-bottom:12px}.split-person .who{font-size:12px;font-weight:700}.split-person .main{font-size:2.35rem;line-height:1;font-weight:700;letter-spacing:-.08em;margin:8px 0}.split-person .desc{font:400 9px var(--mono);line-height:1.4;color:#cfc9d9}
-/* cards / quotes */
-.quote{font-size:clamp(2rem,8vw,4.2rem);line-height:.98;letter-spacing:-.07em;font-weight:700;margin:24px 0 18px;text-wrap:balance}.quote-mark{font-size:90px;line-height:.45;color:var(--lime);font-family:Georgia,serif}.quote-source{font:500 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ffffff8e}.sticker-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}.sticker{aspect-ratio:1/1;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-weight:700;font-size:11px;line-height:1.05;transform:rotate(var(--r));background:var(--c);color:#11101a;box-shadow:0 8px 20px #0002}.sticker:nth-child(2){font-size:25px}.sticker:nth-child(4){font-size:20px}.award{position:relative;padding:19px 18px 18px;border:1px solid #ffffff25;background:linear-gradient(140deg,#ffffff17,#ffffff06);border-radius:20px;margin-top:12px;overflow:hidden}.award:after{content:"✦";position:absolute;right:15px;top:4px;font-size:62px;color:#ffffff17}.award .award-tag{font:500 9px var(--mono);letter-spacing:.15em;color:var(--lime);text-transform:uppercase}.award .award-title{font-size:24px;font-weight:700;letter-spacing:-.05em;margin-top:7px}.award .award-desc{font-size:11px;line-height:1.45;color:#d8d2e3;margin-top:5px;max-width:35ch}.closing-seal{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--lime);color:#11100b;font-size:18px;font-weight:700;line-height:1;transform:rotate(-12deg);box-shadow:0 12px 45px #d5ff5540;margin:30px auto 16px}.closing-seal span{font:500 8px var(--mono);display:block;margin-top:6px;letter-spacing:.1em}.tiny-link{color:#ddd8f3;text-decoration:underline;text-underline-offset:3px;font-size:10px}
-/* bottom controls */
-.controls{position:absolute;z-index:45;left:0;right:0;bottom:0;padding:10px 17px calc(13px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,#0a0912dd 25%,#0a0912f2);display:flex;flex-direction:column;gap:11px}.progress{display:flex;gap:4px;height:3px}.progress button{padding:0;border:0;height:3px;flex:1;background:#ffffff36;border-radius:9px;cursor:pointer;overflow:hidden}.progress button span{display:block;height:100%;width:0;background:#fff;border-radius:9px}.progress button.done span{width:100%}.progress button.current span{width:100%;background:var(--lime)}.control-row{display:flex;align-items:center;justify-content:space-between;gap:9px}.control-left,.control-right{display:flex;align-items:center;gap:8px}.nav-btn,.tool-btn{width:39px;height:39px;border:1px solid #ffffff27;border-radius:50%;background:#ffffff0e;color:#fff;display:grid;place-items:center;cursor:pointer;font-size:15px;transition:background .2s,transform .2s}.nav-btn:hover,.tool-btn:hover{background:#ffffff25;transform:scale(1.05)}.nav-btn:disabled{opacity:.28;cursor:default;transform:none}.counter{font:500 9px var(--mono);color:#ffffffa5;letter-spacing:.12em;min-width:46px;text-align:center}.tool-btn.active{background:var(--lime);color:#10100a;border-color:var(--lime)}
-/* modal */
-.modal{position:absolute;z-index:80;inset:0;display:none;align-items:flex-end;background:#07060bd9;backdrop-filter:blur(10px)}.modal.open{display:flex}.modal-panel{width:100%;max-height:84%;overflow:auto;background:#191725;border:1px solid #ffffff24;border-radius:24px 24px 0 0;padding:24px 22px calc(25px + env(safe-area-inset-bottom));animation:rise .28s ease}.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.modal-title{font-size:23px;font-weight:700;letter-spacing:-.06em}.close{width:33px;height:33px;border:1px solid #ffffff30;background:#ffffff0c;color:#fff;border-radius:50%;cursor:pointer}.method-grid{display:grid;gap:12px;margin-top:18px}.method-row{border-top:1px solid #ffffff1c;padding-top:12px}.method-row b{display:block;font-size:12px;margin-bottom:4px}.method-row p{font-size:11px;line-height:1.5;color:#c9c3d3;margin:0}.toast{position:absolute;z-index:100;bottom:105px;left:50%;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:#f5f1ff;color:#11101a;border-radius:999px;padding:10px 14px;font:500 10px var(--mono);white-space:nowrap;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}.spark{position:absolute;pointer-events:none;z-index:30;width:5px;height:5px;border-radius:50%;background:var(--scolor,var(--lime));box-shadow:0 0 14px var(--scolor,var(--lime));animation:sparkle 1.2s ease-out forwards}
-@keyframes drift{to{transform:translate(12vw,12vh) scale(1.18)}}@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-18px) rotate(8deg)}}@keyframes bob{0%,100%{transform:rotate(12deg) translateY(0)}50%{transform:rotate(5deg) translateY(-12px)}}@keyframes spin{to{transform:rotate(332deg)}}@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes rise{from{transform:translateY(30px);opacity:.5}to{transform:translateY(0);opacity:1}}@keyframes sparkle{0%{transform:scale(.2);opacity:0}20%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
-@media(min-width:700px){.story{border-radius:24px;border:1px solid #ffffff20;height:min(94svh,1050px)}.controls{border-radius:0 0 24px 24px}.topbar{padding-top:20px}.content{padding-left:38px;padding-right:38px}.content.top{padding-top:105px}.headline{font-size:clamp(4rem,7vw,5.6rem)}.cover-title{font-size:clamp(6rem,12vw,8.7rem)}}
-@media(max-height:690px){.content{padding-top:72px;padding-bottom:110px}.content.top{padding-top:78px}.headline{font-size:clamp(2.4rem,9vw,4.1rem)}.subhead{margin-top:12px}.chart{gap:9px;margin-top:15px}.rank-list{gap:6px;margin-top:15px}.rank-item{padding:8px 10px}.space{height:12px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+.cover-mark{font:600 10px var(--mono);letter-spacing:.23em;color:#ffffff9b;text-transform:uppercase}
+.cover-title{font-size:clamp(4.2rem,18.5vw,8.6rem);line-height:.77;letter-spacing:-.11em;font-weight:850;margin:18px 0 0;position:relative;z-index:2}
+.cover-title span{display:block;color:var(--lime);font-style:italic;letter-spacing:-.12em}
+.cover-sticker{position:absolute;right:23px;top:36%;width:102px;height:102px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--pink);color:#23101f;font-weight:850;font-size:11px;line-height:1.15;transform:rotate(11deg);box-shadow:0 12px 42px #ff75a86b;animation:softPulse 3.5s ease-in-out infinite}
+.cover-sticker strong{font-size:27px;display:block}.cover-bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:end;gap:16px}
+.start-btn,.next-btn{border:0;border-radius:999px;background:var(--lime);color:#17140e;font-weight:800;font-size:12px;padding:15px 20px;cursor:pointer;box-shadow:0 10px 28px #d9ff7040;transition:transform .2s,box-shadow .2s}
+.start-btn:hover,.next-btn:hover{transform:translateY(-3px);box-shadow:0 15px 32px #d9ff7055}
+.cover-date{font:500 9px var(--mono);line-height:1.5;text-align:right;color:#ffffff91}
+/* floating shapes */
+.shape{position:absolute;pointer-events:none;z-index:-1;opacity:.8}
+.shape.ring{width:220px;height:220px;border:1px solid #ffffff42;border-radius:50%;right:-90px;top:24%;box-shadow:inset 0 0 26px #ffffff12,0 0 36px #ffffff12;animation:slowSpin 27s linear infinite}
+.shape.ring:before,.shape.ring:after{content:"";position:absolute;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent)}.shape.ring:before{top:25px;left:42px}.shape.ring:after{bottom:42px;right:16px;background:var(--pink);box-shadow:0 0 20px var(--pink)}
+.shape.orb{width:165px;height:165px;border-radius:50%;right:-65px;top:28%;background:radial-gradient(circle at 32% 30%,#fff8,var(--glow) 28%,#9b42ff 65%,transparent 73%);opacity:.56;filter:blur(1px);animation:float 7s ease-in-out infinite}
+.shape.spark{font-size:30px;color:var(--accent);right:14%;top:18%;animation:sparkle 3s ease-in-out infinite}
+/* cards and charts */
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}
+.stat-card{padding:16px;border-radius:20px;background:#ffffff0e;border:1px solid #ffffff27;backdrop-filter:blur(10px);min-width:0}
+.stat-card .label{font:600 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#ffffff9a}
+.stat-card .value{font-size:clamp(2.3rem,8.5vw,4.1rem);line-height:1.02;font-weight:800;letter-spacing:-.09em;margin:9px 0 4px}
+.stat-card .desc{font-size:10px;line-height:1.4;color:#e4dbea}
+.split-bar{height:14px;border-radius:30px;display:flex;overflow:hidden;background:#ffffff22;margin:22px 0 12px}
+.split-bar .alex{width:52%;background:var(--lime);transform-origin:left;animation:barGrow 1.1s var(--ease) both}
+.split-bar .pineda{width:48%;background:var(--pink);transform-origin:left;animation:barGrow 1.1s var(--ease) .12s both}
+.legend{display:flex;justify-content:space-between;gap:12px;font-size:10px;color:#fff}
+.legend strong{font:700 10px var(--mono)}
+.timeline{display:grid;gap:13px;margin-top:25px;position:relative}
+.timeline:before{content:"";position:absolute;left:8px;top:8px;bottom:9px;width:1px;background:#ffffff45}
+.time-item{display:grid;grid-template-columns:17px 66px 1fr;gap:10px;align-items:start;position:relative}
+.time-dot{width:17px;height:17px;border-radius:50%;border:4px solid #fff;background:var(--accent);box-shadow:0 0 18px var(--accent);z-index:1}
+.time-date{font:600 9px var(--mono);color:var(--accent);padding-top:3px}
+.time-copy b{font-size:12px;display:block}.time-copy span{display:block;font-size:10px;line-height:1.42;color:#d9cfe1;margin-top:3px}
+/* signatures */
+.signature-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.signature{border-radius:20px;padding:17px 14px;background:#ffffff0d;border:1px solid #ffffff26;min-width:0}
+.signature .person{font:700 9px var(--mono);letter-spacing:.16em;color:#fff9;text-transform:uppercase}
+.signature .number{font-size:clamp(2.6rem,10vw,4.7rem);font-weight:850;letter-spacing:-.1em;line-height:1.02;margin:12px 0 5px}
+.signature p{font-size:11px;line-height:1.4;color:#e7ddec;margin:0}
+.quote-card{padding:20px;border:1px solid #ffffff2a;background:#ffffff0d;border-radius:19px;margin-top:18px;max-width:100%}
+.quote-card blockquote{font-size:clamp(1.5rem,6vw,2.5rem);line-height:1.12;font-weight:750;letter-spacing:-.05em;margin:0}
+.quote-card cite{font:600 9px var(--mono);font-style:normal;letter-spacing:.13em;color:#ffffff99;display:block;margin-top:13px;text-transform:uppercase}
+/* awards */
+.award-wrap{margin-top:22px;position:relative}
+.award-ribbon{font:700 9px var(--mono);letter-spacing:.17em;text-transform:uppercase;color:#21172a;background:var(--accent);display:inline-block;padding:8px 12px;border-radius:999px;box-shadow:0 6px 20px #0003}
+.award-card{position:relative;margin-top:10px;border-radius:26px;padding:22px 19px 20px;background:linear-gradient(145deg,#ffffff1b,#ffffff09);border:1px solid #ffffff37;box-shadow:0 20px 50px #0003;overflow:hidden}
+.award-card:after{content:"";position:absolute;width:180px;height:180px;right:-75px;top:-90px;border-radius:50%;background:var(--accent);opacity:.13;filter:blur(24px)}
+.medal{width:60px;height:60px;border-radius:20px;display:grid;place-items:center;background:var(--accent);color:#1b1423;font-size:29px;font-weight:900;box-shadow:0 10px 30px #0003;transform:rotate(-7deg);margin-bottom:15px}
+.award-card h3{font-size:clamp(1.75rem,7vw,3rem);line-height:.98;letter-spacing:-.065em;margin:0;max-width:12ch}
+.award-card .reason{font-size:13px;line-height:1.55;color:#f0e7f3;margin:12px 0 0;max-width:39ch}
+.award-card .evidence{font-size:11px;line-height:1.45;color:#ffffffc8;margin:14px 0 0;padding-left:12px;border-left:2px solid var(--accent)}
+.award-meta{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-top:16px;font:600 8px var(--mono);letter-spacing:.11em;color:#ffffff8e;text-transform:uppercase}
+.cheer{margin-top:18px;border:1px solid #ffffff41;background:#ffffff12;color:#fff;border-radius:999px;padding:10px 14px;font-size:10px;font-weight:700;cursor:pointer;transition:transform .2s,background .2s}
+.cheer:hover{transform:translateY(-2px);background:#ffffff25}.cheer:active{transform:scale(.97)}
+/* duo / final */
+.duo-orbit{width:210px;height:210px;border-radius:50%;border:1px solid #ffffff35;position:relative;display:grid;place-items:center;margin:20px auto 4px;box-shadow:0 0 55px #ff75a822,inset 0 0 40px #b99aff12;animation:float 6s ease-in-out infinite}
+.duo-orbit:before,.duo-orbit:after{content:"";position:absolute;width:66px;height:66px;border-radius:50%;filter:blur(1px);opacity:.85}
+.duo-orbit:before{background:var(--lime);left:-12px;top:35px;box-shadow:0 0 45px #d9ff705e}.duo-orbit:after{background:var(--pink);right:-12px;bottom:32px;box-shadow:0 0 45px #ff75a85e}
+.duo-heart{font-size:78px;line-height:1;z-index:1;text-shadow:0 10px 45px #ff75a877;animation:heartBeat 2.4s ease-in-out infinite}
+.duo-name{font-size:12px;font-weight:800;letter-spacing:.1em;margin-top:15px}
+.final-message{font-size:clamp(1.7rem,7vw,3.6rem);line-height:1.05;letter-spacing:-.065em;font-weight:800;max-width:14ch;margin:18px auto 0}
+.final-message span{color:var(--lime)}
+.footer-note{font:400 8px var(--mono);line-height:1.5;color:#ffffff70;margin-top:18px;max-width:45ch}
+/* navigation */
+.bottombar{position:absolute;z-index:55;left:0;right:0;bottom:0;padding:12px 18px calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(0deg,#0d0a16ed 4%,#0d0a1680 70%,transparent)}
+.nav-btn{width:42px;height:42px;border-radius:50%;border:1px solid #ffffff3b;background:#ffffff12;color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .2s,background .2s}
+.nav-btn:hover{transform:translateY(-2px);background:#ffffff26}.nav-btn:disabled{opacity:.25;cursor:default;transform:none}
+.nav-btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav-center{flex:1;display:flex;justify-content:center;align-items:center;gap:8px}
+.page-count{font:600 9px var(--mono);letter-spacing:.1em;color:#ffffffa5;min-width:46px;text-align:center}
+.next-btn{padding:13px 18px;font-size:10px;box-shadow:none}
+/* confetti */
+.particle{position:absolute;z-index:80;pointer-events:none;font-size:18px;animation:popUp 1.35s var(--ease) forwards;left:var(--x);top:var(--y);color:var(--c)}
+@keyframes popUp{0%{opacity:0;transform:translate3d(0,20px,0) scale(.4) rotate(0)}20%{opacity:1}100%{opacity:0;transform:translate3d(var(--dx),-150px,0) scale(1.25) rotate(25deg)}}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(.9)}100%{transform:translate3d(5vw,4vh,0) scale(1.15)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes slowSpin{to{transform:rotate(360deg)}}
+@keyframes sparkle{0%,100%{transform:scale(.8) rotate(0);opacity:.45}50%{transform:scale(1.2) rotate(25deg);opacity:1}}
+@keyframes softPulse{0%,100%{transform:rotate(11deg) scale(1)}50%{transform:rotate(6deg) scale(1.06)}}
+@keyframes heartBeat{0%,100%{transform:scale(1)}8%{transform:scale(1.12)}16%{transform:scale(1)}24%{transform:scale(1.08)}32%{transform:scale(1)}}
+@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:420px){.content{padding-left:22px;padding-right:22px}.content.top{padding-top:92px}.cover-sticker{width:82px;height:82px;right:18px;font-size:9px}.cover-sticker strong{font-size:22px}.stat-card{padding:13px}.award-card{padding:19px 16px}.award-card h3{font-size:clamp(1.65rem,7vw,2.5rem)}}
+@media(max-height:680px){.content{padding-top:82px;padding-bottom:96px}.content.top{padding-top:88px}.headline{font-size:clamp(2.4rem,9vw,4.8rem)}.timeline{gap:9px}.time-copy span{font-size:9px}.award-card{padding:16px}.award-card .reason{font-size:12px}.bottombar{padding-top:8px;padding-bottom:8px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rise{opacity:1;transform:none}.slide{transform:none!important}}
 </style>
 </head>
 <body>
-<div class="app">
-  <div class="ambient"><div class="grain"></div></div>
-  <main class="story" aria-label="Chat Wrapped 2026 de Alex y Pineda">
+<div class="app" id="app">
+  <div class="ambient" aria-hidden="true"><div class="blob one"></div><div class="blob two"></div><div class="blob three"></div></div>
+  <div class="grain" aria-hidden="true"></div>
+  <main class="story" aria-label="Wrapped de Alex y Pineda">
     <header class="topbar">
-      <div class="brand">ARCHIVO COMPARTIDO · 2026</div>
+      <div class="brand">OUR STORY · 2026</div>
       <div class="top-actions">
-        <button class="micro-btn" id="methodOpen" type="button">Cómo se calculó</button>
+        <button class="icon-btn" id="autoBtn" aria-label="Activar reproducción automática" title="Reproducción automática">
+          <svg viewBox="0 0 24 24" id="autoIcon"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button class="icon-btn" id="shareBtn" aria-label="Compartir esta pantalla" title="Compartir">
+          <svg viewBox="0 0 24 24"><path d="M12 16V3m0 0L7 8m5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+        </button>
       </div>
     </header>
-
+    <nav class="progress" id="progress" aria-label="Progreso de la presentación"></nav>
     <section class="deck" id="deck">
-      <!-- 01 / COVER -->
-      <article class="slide active" data-share-title="Alex × Pineda — Chat Wrapped 2026" data-share="14,048 interacciones de Instagram. Mucho chat, mucho lore. La temporada sigue en producción.">
-        <div class="orb one"></div><div class="orbit"></div><div class="orb two"></div>
+      <!-- 01 COVER -->
+      <article class="slide active" style="--bg:linear-gradient(150deg,#4a245e 0%,#24152f 48%,#110e1b 100%);--glow:#ff75a8;--accent:#d9ff70;--eyebrow:#d9ff70" data-title="Alex × Pineda" data-share="Alex × Pineda — Nuestra historia 2026. Una historia hecha de conversaciones, detalles y momentos compartidos.">
         <div class="content">
-          <div class="eyebrow">La edición que nadie pidió, pero necesitaban</div>
-          <h1 class="cover-title">CHAT<span>WRAPPED</span></h1>
-          <div class="cover-byline">ALEX HERNÁNDEZ × PINEDA</div>
-          <div class="cover-sticker"><div><b>14K</b><br>mensajes<br>de lore</div></div>
-          <div class="cover-bottom">
-            <button class="start-btn" data-next type="button">REPRODUCIR MI 2026 ↗</button>
-            <div class="cover-date">04 SEP — 06 DIC<br>LA TEMPORADA DEL CHAT</div>
+          <div class="shape orb"></div><div class="shape ring"></div><div class="shape spark">✦</div>
+          <div class="cover-mark rise" style="--order:0">Una edición para dos</div>
+          <h1 class="cover-title rise" style="--order:1">ALEX <span>× PINEDA</span></h1>
+          <p class="subhead rise" style="--order:2">Hay historias que no caben en una sola conversación. Esta es una de ellas.</p>
+          <div class="cover-sticker rise" style="--order:3"><div><strong>2026</strong>UNA HISTORIA<br>EN COMÚN</div></div>
+          <div class="cover-bottom rise" style="--order:4">
+            <button class="start-btn" data-next>Comenzar la historia →</button>
+            <div class="cover-date">SEPTIEMBRE — DICIEMBRE<br>INSTAGRAM + WHATSAPP</div>
           </div>
         </div>
       </article>
 
-      <!-- 02 / TOTAL -->
-      <article class="slide" style="--bg:linear-gradient(145deg,#34204f,#151329 56%,#111018);--glow:#ff4e91;--accent:#ff5b9d;--eyebrow:#ff9abe" data-share-title="14,048 interacciones" data-share="En el archivo de Instagram hay 14,048 entradas entre el 4 de septiembre y el 6 de diciembre de 2026.">
-        <div class="orb one" style="right:-105px;top:54%;background:radial-gradient(circle at 35% 30%,#ff9bbd,#ff3b93 60%,transparent 72%)"></div>
-        <div class="content">
-          <div class="eyebrow">Primero, el volumen</div>
-          <div class="stat-label">ENTRADAS REGISTRADAS EN INSTAGRAM</div>
-          <div class="huge-number"><span data-count="14048">14,048</span><span class="comma">.</span></div>
-          <h2 class="headline" style="font-size:clamp(2.4rem,9vw,4.4rem)">No era una conversación.<br><span class="accent">Era una franquicia.</span></h2>
-          <p class="subhead">14,048 entradas de conversación en 94 días de archivo. El algoritmo pidió contexto. No se lo dieron.</p>
-          <div class="space"></div>
-          <div class="row"><span class="pill"><i class="dot"></i>48 días con actividad registrada</span></div>
-          <p class="footnote">Periodo cubierto por las exportaciones: 4 de septiembre–6 de diciembre de 2026. Se eliminó una entrada duplicada entre archivos.</p>
-        </div>
-      </article>
-
-      <!-- 03 / DUO -->
-      <article class="slide" style="--bg:linear-gradient(155deg,#142f3e,#151827 60%,#251438);--glow:#55e8eb;--accent:#d5ff55;--eyebrow:#55e8eb" data-share-title="El dúo: 52% / 48%" data-share="Alex: 7,305 entradas (52%). Pineda: 6,743 (48%). El volumen de participación estuvo muy equilibrado.">
-        <div class="content">
-          <div class="eyebrow">The duo stats</div>
-          <h2 class="headline">Dos voces.<br><span class="accent">Un mismo chat.</span></h2>
-          <p class="subhead">El reparto estuvo tan parejo que esto casi termina en empate técnico.</p>
-          <div class="duo-bar"><span></span><span></span></div>
-          <div class="legend"><span><b style="color:var(--lime)">ALEX</b> · 7,305 · 52.0%</span><span><b style="color:var(--pink)">PINEDA</b> · 6,743 · 48.0%</span></div>
-          <div class="stats-pair">
-            <div class="stat-card"><div class="small">ALEX</div><div class="num" style="color:var(--lime)">7,305</div><div class="caption">El que abrió más hilos.</div></div>
-            <div class="stat-card"><div class="small">PINEDA</div><div class="num" style="color:var(--pink)">6,743</div><div class="caption">El que nunca dejó morir el lore.</div></div>
-          </div>
-          <p class="footnote">Cuenta entradas exportadas, incluidas las que contienen archivos adjuntos o no tienen texto legible. No mide cuánto habla cada uno en persona.</p>
-        </div>
-      </article>
-
-      <!-- 04 / ERAS -->
-      <article class="slide" style="--bg:linear-gradient(145deg,#443016,#201529 63%,#17101d);--glow:#ff9a53;--accent:#ffb36b;--eyebrow:#ffb36b" data-share-title="La era dominante: noviembre" data-share="Noviembre reunió 10,320 de las 14,048 entradas de Instagram: 73.5% del registro analizado.">
+      <!-- 02 TIMELINE -->
+      <article class="slide" style="--bg:linear-gradient(145deg,#253a58,#211b39 58%,#151020);--glow:#7ce8e2;--accent:#7ce8e2;--eyebrow:#7ce8e2" data-title="Los capítulos" data-share="Los capítulos: 18 de noviembre, reconocieron lo que sentían; 22 de noviembre, hablaron de resolver los asuntos; 27 de noviembre, imaginaron un futuro juntos; 1 de diciembre, hablaron de dar un paso más; 4 de diciembre, iniciaron una mascota digital compartida.">
         <div class="content top">
-          <div class="eyebrow">Your eras</div>
-          <h2 class="headline">Noviembre<br>se quedó con <span class="accent">la temporada.</span></h2>
-          <p class="subhead">El mes donde el chat dejó de ser un chat y empezó a pedir presupuesto de producción.</p>
-          <div class="chart">
-            <div class="chart-row"><div class="chart-label">SEP*</div><div class="track"><div class="fill" style="--w:.3%;--bar:#55e8eb"></div></div><div class="chart-val">31</div></div>
-            <div class="chart-row"><div class="chart-label">OCT</div><div class="track"><div class="fill" style="--w:5.1%;--bar:#9d77ff"></div></div><div class="chart-val">529</div></div>
-            <div class="chart-row"><div class="chart-label">NOV</div><div class="track"><div class="fill" style="--w:100%;--bar:#ff9a53"></div></div><div class="chart-val">10,320</div></div>
-            <div class="chart-row"><div class="chart-label">DIC*</div><div class="track"><div class="fill" style="--w:30.7%;--bar:#d5ff55"></div></div><div class="chart-val">3,168</div></div>
+          <div class="eyebrow rise" style="--order:0">Capítulos de la historia</div>
+          <h2 class="headline rise" style="--order:1">Cada fecha<br>tuvo su <span class="accent">momento.</span></h2>
+          <p class="bodycopy rise" style="--order:2">De las primeras conversaciones a los planes pequeños que empezaron a compartir.</p>
+          <div class="timeline">
+            <div class="time-item rise" style="--order:3"><div class="time-dot"></div><div class="time-date">18 NOV</div><div class="time-copy"><b>Decir lo que sentían</b><span>La conversación dejó de esconder lo importante.</span></div></div>
+            <div class="time-item rise" style="--order:4"><div class="time-dot"></div><div class="time-date">22 NOV</div><div class="time-copy"><b>Elegir hablar y resolver</b><span>Alex expresó que querían acostumbrarse a arreglar los asuntos.</span></div></div>
+            <div class="time-item rise" style="--order:5"><div class="time-dot"></div><div class="time-date">27 NOV</div><div class="time-copy"><b>Imaginarse felices</b><span>Una conversación sobre cómo podría verse un futuro juntos.</span></div></div>
+            <div class="time-item rise" style="--order:6"><div class="time-dot"></div><div class="time-date">01 DIC</div><div class="time-copy"><b>Hablar de dar un paso</b><span>Se permitieron conversar sobre la posibilidad de ser novios.</span></div></div>
+            <div class="time-item rise" style="--order:7"><div class="time-dot"></div><div class="time-date">04 DIC</div><div class="time-copy"><b>Un primer proyecto en equipo</b><span>Buscaron una aplicación para criar una mascota digital juntos.</span></div></div>
           </div>
-          <div class="award" style="margin-top:25px"><div class="award-tag">MONTH OF THE YEAR</div><div class="award-title">NOVIEMBRE · 73.5%</div><div class="award-desc">El mes que básicamente dijo: «¿y si mejor hablamos todo el día?»</div></div>
-          <p class="footnote">*Septiembre comienza el día 4. Diciembre llega hasta el día 6; no son meses completos.</p>
+          <p class="small-note rise" style="--order:8">Fechas tomadas de los mensajes disponibles. No representan todos los momentos que vivieron fuera del chat.</p>
         </div>
       </article>
 
-      <!-- 05 / PEAK -->
-      <article class="slide" style="--bg:linear-gradient(155deg,#173d35,#101c24 62%,#171027);--glow:#d5ff55;--accent:#d5ff55;--eyebrow:#d5ff55" data-share-title="El día más activo: 25 de noviembre" data-share="El miércoles 25 de noviembre de 2026 fue el día más activo del archivo de Instagram con 1,339 entradas.">
-        <div class="content">
-          <div class="eyebrow">Peak performance</div>
-          <div class="stat-label">EL DÍA MÁS ACTIVO</div>
-          <div class="huge-number" style="color:var(--lime)">1,339</div>
-          <h2 class="headline" style="font-size:clamp(2.7rem,10vw,5.2rem)">MIÉRCOLES<br><span class="accent">25 NOV.</span></h2>
-          <p class="subhead">Ese día el chat alcanzó su máximo histórico dentro del archivo analizado.</p>
-          <div class="mini-grid">
-            <div class="mini-box"><div class="k">Día favorito</div><div class="v">Miércoles</div><div class="d">3,088 entradas · 22%</div></div>
-            <div class="mini-box"><div class="k">Hora estrella</div><div class="v">7:00 PM</div><div class="d">2,107 entradas · 15%</div></div>
-          </div>
-          <p class="footnote">La hora se agrupa por hora local tal como aparece en la exportación. 7:00 PM incluye entradas de 19:00 a 19:59.</p>
-        </div>
-      </article>
-
-      <!-- 06 / TOP TERMS -->
-      <article class="slide" style="--bg:linear-gradient(145deg,#33204d,#171326 65%,#101018);--glow:#9d77ff;--accent:#c4a5ff;--eyebrow:#c4a5ff" data-share-title="Tus top tracks: hahaha, amor, pues" data-share="En Instagram: 'hahah' aparece en 572 mensajes, 'amor' en 353, 'así' en 300, 'pues' en 287 y 'aja' en 266.">
-        <div class="content top">
-          <div class="eyebrow">Your top tracks · versión chat</div>
-          <h2 class="headline">Las palabras<br>que <span class="accent">sonaron en repeat.</span></h2>
-          <p class="subhead">Ranking de mensajes que contienen cada expresión. No son reproducciones: son sus clásicos del chat.</p>
-          <div class="rank-list">
-            <div class="rank-item"><div class="rank-num">01</div><div><div class="rank-name">HAHAH / HAHAHA</div><div class="rank-sub">La risa nunca se fue</div></div><div class="rank-count">572</div></div>
-            <div class="rank-item"><div class="rank-num">02</div><div><div class="rank-name">AMOR</div><div class="rank-sub">El romance sí tenía presupuesto</div></div><div class="rank-count">353</div></div>
-            <div class="rank-item"><div class="rank-num">03</div><div><div class="rank-name">ASÍ</div><div class="rank-sub">Se tenía que decir</div></div><div class="rank-count">300</div></div>
-            <div class="rank-item"><div class="rank-num">04</div><div><div class="rank-name">PUES</div><div class="rank-sub">La palabra comodín oficial</div></div><div class="rank-count">287</div></div>
-            <div class="rank-item"><div class="rank-num">05</div><div><div class="rank-name">AJA</div><div class="rank-sub">Sospechosamente versátil</div></div><div class="rank-count">266</div></div>
-          </div>
-          <p class="footnote">Conteo de mensajes de texto propios que contienen cada expresión; se excluyen captions de adjuntos y URLs. Se normalizaron mayúsculas y tildes; variantes de «hahah» se agrupan.</p>
-        </div>
-      </article>
-
-      <!-- 07 / PERSONAL SIGNATURE -->
-      <article class="slide" style="--bg:linear-gradient(145deg,#4a1d37,#231329 58%,#111018);--glow:#ff4e91;--accent:#ff81b3;--eyebrow:#ff9abe" data-share-title="El diccionario del dúo" data-share="Alex: 337 mensajes con 'amor' y 32 con 'loviu'. Pineda: 340 mensajes con variantes de 'hahah'. En el dúo gana el contraste.">
-        <div class="content top">
-          <div class="eyebrow">Your personal signatures</div>
-          <h2 class="headline">Cada quien<br>trajo su <span class="accent">género.</span></h2>
-          <div class="split-card">
-            <div class="split-person" style="--avatar:var(--lime)"><div class="avatar">A</div><div class="who">ALEX</div><div class="main" style="color:var(--lime)">337</div><div class="desc">mensajes que contienen «amor»</div><div class="space"></div><div class="main" style="font-size:1.8rem">32</div><div class="desc">«loviu» en el archivo</div></div>
-            <div class="split-person" style="--avatar:var(--pink)"><div class="avatar" style="background:var(--pink)">P</div><div class="who">PINEDA</div><div class="main" style="color:var(--pink)">340</div><div class="desc">mensajes con variantes de «hahah»</div><div class="space"></div><div class="main" style="font-size:1.8rem">17</div><div class="desc">mensajes con «corazón»</div></div>
-          </div>
-          <div class="award"><div class="award-tag">COLLAB OF THE YEAR</div><div class="award-title">ROMANCE × COMEDIA</div><div class="award-desc">Alex puso el «loviu». Pineda puso el soundtrack de carcajadas. Créditos compartidos.</div></div>
-          <p class="footnote">Es un conteo de palabras en los mensajes, no una medición del cariño de cada persona. El lenguaje no es un medidor de sentimientos.</p>
-        </div>
-      </article>
-
-      <!-- 08 / YOU -->
-      <article class="slide" style="--bg:linear-gradient(145deg,#183b46,#14202d 62%,#151027);--glow:#55e8eb;--accent:#55e8eb;--eyebrow:#55e8eb" data-share-title="El fenómeno 'USTED'" data-share="La palabra 'usted' aparece en 325 mensajes: 200 de Alex y 125 de Pineda. Formalidad gramatical, confianza cuestionablemente informal.">
-        <div class="content">
-          <div class="eyebrow">Unexpected chart entry</div>
-          <div class="stat-label">LA PALABRA QUE NADIE ESPERABA</div>
-          <div class="huge-number" style="color:var(--cyan)">325</div>
-          <h2 class="headline" style="font-size:clamp(2.9rem,10vw,5.3rem)">USTED<span class="accent">.</span></h2>
-          <p class="subhead">200 mensajes de Alex. 125 de Pineda. Una relación con tratamiento de oficina y confianza de madrugada.</p>
-          <div class="duo-bar"><span style="width:61.7%;background:var(--lime)"></span><span style="width:38.3%;background:var(--pink)"></span></div>
-          <div class="legend"><span>ALEX · 200</span><span>PINEDA · 125</span></div>
-          <div class="space"></div>
-          <div class="pill"><i class="dot"></i>Formalmente informales desde 2026</div>
-          <p class="footnote">Conteo de mensajes de texto que contienen «usted». Se excluyen captions de adjuntos y URLs.</p>
-        </div>
-      </article>
-
-      <!-- 09 / VISUAL CONTENT -->
-      <article class="slide" style="--bg:linear-gradient(145deg,#473316,#201626 62%,#101018);--glow:#ffb04e;--accent:#ffbd6b;--eyebrow:#ffbd6b" data-share-title="Meme economy: archivos adjuntos y misterio" data-share="Instagram registró 1,032 entradas marcadas como archivo adjunto y 3,429 sin texto extraíble en la exportación.">
-        <div class="content">
-          <div class="eyebrow">The meme economy</div>
-          <h2 class="headline">No todo<br>fue <span class="accent">texto.</span></h2>
-          <p class="subhead">El archivo también vino cargado de material audiovisual, links y cosas que Meta decidió no explicar.</p>
-          <div class="stats-pair">
-            <div class="stat-card"><div class="small">MARCADOS COMO ADJUNTO</div><div class="num" style="color:var(--orange)">1,032</div><div class="caption">«Enviaste un archivo adjunto.»</div></div>
-            <div class="stat-card"><div class="small">SIN TEXTO EXTRAÍBLE</div><div class="num" style="color:var(--lime)">3,429</div><div class="caption">El misterio también cuenta.</div></div>
-          </div>
-          <div class="sticker-grid">
-            <div class="sticker" style="--c:#d5ff55;--r:-4deg">REEL<br>ENERGY</div>
-            <div class="sticker" style="--c:#ff70a9;--r:3deg">😂</div>
-            <div class="sticker" style="--c:#70e8eb;--r:5deg">GIF<br>DEPARTMENT</div>
-            <div class="sticker" style="--c:#b49aff;--r:2deg">STICKER<br>CORE</div>
-            <div class="sticker" style="--c:#ffa65c;--r:-3deg">PLOT<br>TWIST</div>
-            <div class="sticker" style="--c:#f2eaff;--r:4deg">MEDIA<br>LORE</div>
-          </div>
-          <p class="footnote">«Sin texto extraíble» describe lo que no aparece como texto en el HTML; no demuestra qué tipo de archivo era cada entrada.</p>
-        </div>
-      </article>
-
-      <!-- 10 / WHATSAPP -->
-      <article class="slide" style="--bg:linear-gradient(145deg,#123e31,#12251f 60%,#111018);--glow:#6be7a2;--accent:#7af0a8;--eyebrow:#7af0a8" data-share-title="WhatsApp: bonus track" data-share="El archivo de WhatsApp contiene 374 mensajes: 212 de Alexander y 162 de My Husb. 366 se concentran entre el 27 y el 28 de noviembre.">
-        <div class="content top">
-          <div class="eyebrow">Bonus track · WhatsApp</div>
-          <h2 class="headline">WhatsApp<br>entró para el <span class="accent">finale.</span></h2>
-          <div class="huge-number" style="font-size:clamp(4.3rem,17vw,7rem);color:var(--lime)">374</div>
-          <div class="stat-label">MENSAJES EN EL ARCHIVO ENTREGADO</div>
-          <div class="duo-bar"><span style="width:56.7%;background:var(--lime)"></span><span style="width:43.3%;background:var(--pink)"></span></div>
-          <div class="legend"><span>ALEX · 212</span><span>PINEDA · 162</span></div>
-          <div class="mini-grid">
-            <div class="mini-box"><div class="k">27 NOV</div><div class="v">231</div><div class="d">mensajes</div></div>
-            <div class="mini-box"><div class="k">28 NOV</div><div class="v">135</div><div class="d">mensajes</div></div>
-          </div>
-          <div class="award"><div class="award-tag">THE TWO-DAY SPECIAL</div><div class="award-title">97.9% EN 48 HORAS</div><div class="award-desc">366 de 374 mensajes aparecieron el 27 y 28 de noviembre. WhatsApp dijo: «ahora sí, capítulo especial».</div></div>
-          <p class="footnote">Fechas visibles: 8 SEP–4 DIC 2026. Este archivo es mucho más fragmentario que el de Instagram: describe únicamente los 374 mensajes exportados, no toda la actividad del año. Incluye 167 marcadores «Multimedia omitido».</p>
-        </div>
-      </article>
-
-      <!-- 11 / QUOTE -->
-      <article class="slide" style="--bg:linear-gradient(150deg,#4a1e48,#21142e 60%,#100f18);--glow:#d2a0ff;--accent:#e0b8ff;--eyebrow:#e0b8ff" data-share-title="La frase del año" data-share="«Aunque no lo crea, ya lo he hecho». «Felices». La imaginación compartida se llevó el momento más cinematográfico del archivo.">
+      <!-- 03 TOTAL -->
+      <article class="slide" style="--bg:linear-gradient(145deg,#4a1d45,#24152f 62%,#100d18);--glow:#ff75a8;--accent:#ff8bb6;--eyebrow:#ffb1ce" data-title="La conversación" data-share="14,048 registros de Instagram entre el 4 de septiembre y el 6 de diciembre de 2026. Cada registro guarda una parte de la conversación.">
         <div class="content center">
-          <div class="eyebrow centered">The lyric of the year</div>
-          <div class="quote-mark">“</div>
-          <blockquote class="quote">Aunque no lo crea,<br><span class="accent">ya lo he hecho.</span></blockquote>
-          <div class="quote-source">PINEDA · 27 NOVIEMBRE 2026</div>
-          <div class="space"></div>
-          <div class="quote" style="font-size:clamp(2.8rem,12vw,5rem);color:var(--lime);margin:10px 0 12px">Felices.</div>
-          <div class="quote-source">EL FUTURO, SEGÚN PINEDA</div>
-          <p class="bodycopy" style="text-align:center;margin-top:24px">La escena más rom-com del archivo: hablar de una vida juntos sin enseñar todo el guion.</p>
+          <div class="eyebrow centered rise" style="--order:0">La conversación en cifras</div>
+          <div class="stat-label rise" style="--order:1">REGISTROS DE INSTAGRAM</div>
+          <div class="big-num rise" style="--order:2">14,048</div>
+          <h2 class="headline rise" style="--order:3;font-size:clamp(2.5rem,9vw,4.8rem)">pequeños<br><span class="accent">momentos.</span></h2>
+          <p class="subhead rise" style="--order:4;text-align:center">Mensajes, respuestas, enlaces, reels y recuerdos compartidos.</p>
+          <div class="pill rise" style="--order:5;margin-top:24px"><i></i>4 SEP — 6 DIC 2026</div>
+          <p class="small-note rise" style="--order:6;text-align:center">Conteo de entradas de las dos exportaciones de Instagram, descontando una entrada repetida entre archivos. No equivale a 14,048 mensajes de texto: también incluye adjuntos y otros registros.</p>
         </div>
       </article>
 
-      <!-- 12 / PLOT TWIST -->
-      <article class="slide" style="--bg:linear-gradient(145deg,#40204f,#19162b 60%,#111018);--glow:#ff4e91;--accent:#ff79ad;--eyebrow:#ff9abe" data-share-title="Plot twist: el pre-noviazgo" data-share="El 1 de diciembre Pineda planteó probar un noviazgo durante diciembre. Alex prefirió conocerse un poco más antes de formalizar.">
+      <!-- 04 BALANCE -->
+      <article class="slide" style="--bg:linear-gradient(145deg,#263d35,#172c31 60%,#11101a);--glow:#d9ff70;--accent:#d9ff70;--eyebrow:#d9ff70" data-title="Una conversación de dos" data-share="La participación estuvo bastante equilibrada: Alex aportó 7,305 registros (52%) y Pineda 6,743 (48%). La conversación la construyeron entre ambos.">
         <div class="content">
-          <div class="eyebrow">The plot twist</div>
-          <h2 class="headline">El pre-<br>noviazgo<br><span class="accent">cinematográfico.</span></h2>
-          <p class="subhead">1 de diciembre: Pineda puso dos caminos sobre la mesa. Alex respondió con una tercera cosa: «vamos con calma».</p>
-          <div class="award"><div class="award-tag">PROPUESTA DE PINEDA</div><div class="award-title">PROBAR EN DICIEMBRE</div><div class="award-desc">Ver cómo funciona un noviazgo y descubrir qué pasa después.</div></div>
-          <div class="award"><div class="award-tag">RESPUESTA DE ALEX</div><div class="award-title">NO CORRER</div><div class="award-desc">Seguir conociéndose antes de ponerle título al asunto.</div></div>
-          <p class="footnote">La conversación demuestra que estaban hablando de formalizar; no confirma que el noviazgo se haya concretado después.</p>
-        </div>
-      </article>
-
-      <!-- 13 / CHAT STATUS -->
-      <article class="slide" style="--bg:linear-gradient(155deg,#1c3150,#1d1631 60%,#101018);--glow:#55e8eb;--accent:#55e8eb;--eyebrow:#55e8eb" data-share-title="Chat Status: rom-com con plot twists" data-share="Su estado de chat: comedia romántica con humor recurrente, palabras propias, ayuda cotidiana, suspenso y un pre-noviazgo como cliffhanger.">
-        <div class="content center">
-          <div class="eyebrow centered">Your chat status</div>
-          <div class="pill"><i class="dot"></i>STATUS GENERADO</div>
-          <h2 class="headline" style="margin-top:25px">ROM-COM<br><span class="accent">CON PLOT TWISTS.</span></h2>
-          <p class="subhead" style="max-width:28ch">Comedia romántica de ritmo rápido, soundtrack de carcajadas y un cliffhanger sentimental que pide segunda temporada.</p>
-          <div class="sticker-grid" style="width:100%;margin-top:30px">
-            <div class="sticker" style="--c:#d5ff55;--r:-3deg">ROMANCE<br>CORE</div>
-            <div class="sticker" style="--c:#ff70a9;--r:3deg">HAHAHA</div>
-            <div class="sticker" style="--c:#70e8eb;--r:4deg">PLOT<br>TWIST</div>
+          <div class="eyebrow rise" style="--order:0">Una conversación de dos</div>
+          <h2 class="headline rise" style="--order:1">Los dos<br>pusieron <span class="accent">de su parte.</span></h2>
+          <p class="subhead rise" style="--order:2">La diferencia fue pequeña. La historia no la escribió una sola persona.</p>
+          <div class="split-bar rise" style="--order:3"><div class="alex"></div><div class="pineda"></div></div>
+          <div class="legend rise" style="--order:4"><span><strong style="color:var(--lime)">ALEX · 52%</strong><br>7,305 registros</span><span style="text-align:right"><strong style="color:var(--pink)">PINEDA · 48%</strong><br>6,743 registros</span></div>
+          <div class="stat-grid">
+            <div class="stat-card rise" style="--order:5"><div class="label">ALEX</div><div class="value" style="color:var(--lime)">7,305</div><div class="desc">Aportaciones al chat</div></div>
+            <div class="stat-card rise" style="--order:6"><div class="label">PINEDA</div><div class="value" style="color:var(--pink)">6,743</div><div class="desc">Aportaciones al chat</div></div>
           </div>
-          <p class="footnote">Clasificación editorial basada en los temas y expresiones observados. No es un análisis automático de personalidad ni un diagnóstico psicológico.</p>
+          <p class="small-note rise" style="--order:7">La participación mide registros, no cuánto quiere cada persona a la otra.</p>
         </div>
       </article>
 
-      <!-- 14 / PLACE -->
-      <article class="slide" style="--bg:linear-gradient(145deg,#3d2c17,#1e1b20 61%,#101018);--glow:#ffb04e;--accent:#ffbd6b;--eyebrow:#ffbd6b" data-share-title="Tu Chat Place: miércoles a las 7 PM" data-share="El lugar simbólico del chat: miércoles, 7:00 PM. Es el día de mayor actividad y la franja horaria con más entradas del archivo.">
+      <!-- 05 PEAK -->
+      <article class="slide" style="--bg:linear-gradient(145deg,#43315f,#24182e 58%,#110e18);--glow:#b99aff;--accent:#d5bcff;--eyebrow:#d5bcff" data-title="El día más activo" data-share="El día de mayor actividad fue el 25 de noviembre de 2026, con 1,339 registros. Noviembre reunió aproximadamente el 73.5% de los registros de Instagram del periodo.">
         <div class="content center">
-          <div class="eyebrow centered">Your chat place</div>
-          <div class="stat-label">UBICACIÓN SIMBÓLICA DEL AÑO</div>
-          <div class="huge-number" style="font-size:clamp(5.2rem,21vw,9rem);color:var(--orange);margin-top:24px">7:00</div>
-          <div class="headline" style="font-size:clamp(3.2rem,13vw,6rem)">PM<span class="accent">.</span></div>
-          <p class="subhead" style="text-align:center">Miércoles por la tarde-noche. La coordenada exacta donde el chat se convierte en evento.</p>
-          <div class="pill" style="margin-top:22px"><i class="dot"></i>MIÉRCOLES · 3,088 ENTRADAS</div>
-          <p class="footnote">«Chat Place» es una adaptación creativa de la idea Listening Place de Spotify, usando los patrones temporales del chat, no una ubicación física.</p>
+          <div class="eyebrow centered rise" style="--order:0">El día que más se habló</div>
+          <div class="big-num rise" style="--order:1;color:var(--violet)">1,339</div>
+          <div class="stat-label rise" style="--order:2">REGISTROS EN UN SOLO DÍA</div>
+          <h2 class="headline rise" style="--order:3;margin-top:20px">25 de <span class="accent">noviembre.</span></h2>
+          <p class="subhead rise" style="--order:4;text-align:center">Ese día, la conversación tuvo más movimiento que cualquier otro del periodo.</p>
+          <div class="stat-card rise" style="--order:5;margin-top:27px;width:100%;text-align:left"><div class="label">NOVIEMBRE</div><div class="value" style="color:var(--violet)">73.5%</div><div class="desc">De todos los registros de Instagram analizados ocurrieron en noviembre.</div></div>
+          <p class="small-note rise" style="--order:6;text-align:center">El volumen refleja actividad digital, no la importancia emocional de un día.</p>
         </div>
       </article>
 
-      <!-- 15 / AWARDS -->
-      <article class="slide" style="--bg:linear-gradient(145deg,#3c283e,#1a1427 62%,#101018);--glow:#d5ff55;--accent:#d5ff55;--eyebrow:#d5ff55" data-share-title="Los premios oficiales del Chat Wrapped" data-share="Premios: Pineda — Hahaha MVP; Alex — Loviu trademark; noviembre — mes protagonista; 25 de noviembre — día récord; ambos — rom-com colaborativa.">
+      <!-- 06 SIGNATURES -->
+      <article class="slide" style="--bg:linear-gradient(145deg,#5a293c,#28172d 60%,#120f19);--glow:#ff9cbb;--accent:#ff9cbb;--eyebrow:#ffb8ce" data-title="Sus formas de hablar" data-share="Una firma de cada uno: Alex escribió 'amor' en 337 registros; Pineda incluyó variantes de 'hahah' en 340. Uno llenó el chat de cariño y el otro de risas; ambos dejaron su estilo.">
         <div class="content top">
-          <div class="eyebrow">And the awards go to…</div>
-          <h2 class="headline">Premios<br>de la <span class="accent">academia.</span></h2>
-          <div class="award"><div class="award-tag">LAUGH TRACK MVP</div><div class="award-title">PINEDA 🏆</div><div class="award-desc">340 mensajes con variantes de «hahah». El departamento de risas lleva su firma.</div></div>
-          <div class="award"><div class="award-tag">LOVIU TRADEMARK</div><div class="award-title">ALEX 💌</div><div class="award-desc">32 apariciones de «loviu». Campaña de marca consistente.</div></div>
-          <div class="award"><div class="award-tag">MAIN CHARACTER MONTH</div><div class="award-title">NOVIEMBRE 🍿</div><div class="award-desc">10,320 entradas. No hubo competencia.</div></div>
-          <div class="award"><div class="award-tag">BEST DUO</div><div class="award-title">LOS DOS ✨</div><div class="award-desc">52/48. Ninguno podía dejar todo el trabajo al otro.</div></div>
+          <div class="eyebrow rise" style="--order:0">Dos formas de estar presentes</div>
+          <h2 class="headline rise" style="--order:1">Cada quien<br>dejó su <span class="accent">firma.</span></h2>
+          <p class="bodycopy rise" style="--order:2">Hay palabras que se repiten tanto que terminan formando parte de la historia.</p>
+          <div class="signature-grid">
+            <div class="signature rise" style="--order:3"><div class="person">ALEX</div><div class="number" style="color:var(--lime)">337</div><p>Registros que contienen la palabra «amor».</p></div>
+            <div class="signature rise" style="--order:4"><div class="person">PINEDA</div><div class="number" style="color:var(--pink)">340</div><p>Registros con variantes de «hahah».</p></div>
+          </div>
+          <div class="quote-card rise" style="--order:5"><blockquote>Uno decía «amor».<br>El otro encontraba cómo hacerlo reír.</blockquote><cite>Una combinación muy de ustedes</cite></div>
+          <p class="small-note rise" style="--order:6">Conteo de entradas que contienen cada expresión; no es una clasificación de sentimientos.</p>
         </div>
       </article>
 
-      <!-- 16 / FINALE -->
-      <article class="slide" style="--bg:linear-gradient(145deg,#243a28,#181d1e 53%,#251337);--glow:#d5ff55;--accent:#d5ff55;--eyebrow:#d5ff55" data-share-title="Alex × Pineda — La temporada continúa" data-share="14,048 entradas después: mucho chat, mucha risa y un pre-noviazgo que dejó el final abierto. 2026: temporada todavía en producción.">
-        <div class="orb one" style="background:radial-gradient(circle at 35% 30%,#e4ff86,#6fdb73 60%,transparent 72%);right:-90px;top:55%"></div>
+      <!-- 07 CARE -->
+      <article class="slide" style="--bg:linear-gradient(145deg,#16464c,#19283d 62%,#11101a);--glow:#7ce8e2;--accent:#7ce8e2;--eyebrow:#a2f5ed" data-title="Los detalles que cuidan" data-share="La ternura también apareció en detalles cotidianos: Pineda preguntó '¿Cómo le fue?' y le dijo 'Con cuidado'; Alex escribió que Pineda era una persona muy valiosa y agradeció sus muestras de cariño.">
+        <div class="content">
+          <div class="eyebrow rise" style="--order:0">Lo bonito también está en lo simple</div>
+          <h2 class="headline rise" style="--order:1">Cuidarse<br>en los <span class="accent">detalles.</span></h2>
+          <div class="quote-card rise" style="--order:2"><blockquote>«Con cuidado»</blockquote><cite>Pineda · 28 de noviembre</cite></div>
+          <div class="quote-card rise" style="--order:3"><blockquote>«¿Cómo le fue?»</blockquote><cite>Pineda · 28 de noviembre</cite></div>
+          <div class="quote-card rise" style="--order:4"><blockquote>«Para mí usted es una persona muy valiosa»</blockquote><cite>Alex · 30 de noviembre</cite></div>
+          <p class="bodycopy rise" style="--order:5">Preguntar cómo estuvo el día, desear que el otro llegue bien y reconocer su importancia también son maneras de decir: «me importa lo que te pase».</p>
+        </div>
+      </article>
+
+      <!-- 08 WHATSAPP -->
+      <article class="slide" style="--bg:linear-gradient(145deg,#174436,#142b2b 62%,#100f18);--glow:#9df2be;--accent:#9df2be;--eyebrow:#a9f3c4" data-title="WhatsApp: una historia paralela" data-share="Bonus de WhatsApp: el archivo entregado contiene 374 mensajes, 212 de Alexander y 162 de My Husb. Es un recorte parcial y 366 de esos mensajes se concentran en el 27 y 28 de noviembre.">
         <div class="content center">
-          <div class="eyebrow centered">End of the recap</div>
-          <h2 class="headline">14,048<br>entradas <span class="accent">después…</span></h2>
-          <p class="subhead" style="text-align:center">Sigue habiendo mensajes por mandar, memes por compartir y una historia que todavía no publica su final.</p>
-          <div class="closing-seal">TO BE<br>CONTINUED<span>2026 · NEXT EPISODE</span></div>
-          <div class="stat-label" style="text-align:center">ALEX × PINEDA</div>
-          <p class="bodycopy" style="text-align:center;margin-top:15px">El algoritmo cuenta entradas. Ustedes escriben lo que sigue.</p>
-          <button class="start-btn" id="restart" type="button" style="margin-top:25px">VOLVER A VER ↺</button>
-          <p class="footnote" style="text-align:center">Una adaptación independiente inspirada en el formato de historias de Wrapped. No es un producto oficial de Spotify, Instagram ni WhatsApp.</p>
+          <div class="eyebrow centered rise" style="--order:0">Bonus · WhatsApp</div>
+          <h2 class="headline rise" style="--order:1">La conversación<br>también siguió <span class="accent">aquí.</span></h2>
+          <div class="big-num rise" style="--order:2;color:var(--lime)">374</div>
+          <div class="stat-label rise" style="--order:3">MENSAJES EN EL ARCHIVO ENTREGADO</div>
+          <div class="stat-grid">
+            <div class="stat-card rise" style="--order:4"><div class="label">ALEX</div><div class="value" style="color:var(--lime)">212</div><div class="desc">Mensajes</div></div>
+            <div class="stat-card rise" style="--order:5"><div class="label">PINEDA</div><div class="value" style="color:var(--pink)">162</div><div class="desc">Mensajes</div></div>
+          </div>
+          <p class="subhead rise" style="--order:6;text-align:center">Un capítulo breve en el archivo, pero con cuidado, preguntas y cariño.</p>
+          <p class="small-note rise" style="--order:7;text-align:center">Es una exportación parcial, no el historial completo de WhatsApp. 366 de los 374 mensajes están fechados el 27 y 28 de noviembre.</p>
+        </div>
+      </article>
+
+      <!-- 09 ALEX AWARD 1 -->
+      <article class="slide" style="--bg:linear-gradient(145deg,#435522,#25331e 58%,#11130f);--glow:#d9ff70;--accent:#d9ff70;--eyebrow:#e3ff9c" data-title="Premio para Alex: valentía" data-share="Premio para Alex: Valentía para decirlo. El 28 de noviembre recordó que, a diferencia de una experiencia anterior en la que no había expresado que alguien le gustaba, con Pineda sí tuvo la confianza de decirlo.">
+        <div class="content">
+          <div class="eyebrow rise" style="--order:0">Premios individuales · Alex</div>
+          <div class="award-wrap rise" style="--order:1">
+            <div class="award-ribbon">Reconocimiento 01 · Alex</div>
+            <div class="award-card">
+              <div class="medal">✦</div>
+              <h3>Valentía para decir lo que siente</h3>
+              <p class="reason">Alex se permitió ser claro con sus sentimientos. Recordó que antes había guardado lo que sentía, pero con Pineda tuvo la confianza de expresarlo.</p>
+              <p class="evidence">«Con usted sí tuve la confianza de decirle» · 28 de noviembre</p>
+              <div class="award-meta"><span>Por abrir el corazón</span><span>Alex</span></div>
+              <button class="cheer" data-cheer>Celebrar este premio ♡</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10 ALEX AWARD 2 -->
+      <article class="slide" style="--bg:linear-gradient(145deg,#244d52,#1a2a3a 62%,#11101a);--glow:#7ce8e2;--accent:#7ce8e2;--eyebrow:#a2f5ed" data-title="Premio para Alex: apoyo práctico" data-share="Premio para Alex: Apoyo que abre caminos. El 4 de diciembre le compartió a Pineda una plantilla de currículum que les habían proporcionado en Fundación Gloria Kriete, le explicó cómo adaptar la información y por qué podía ayudarle a presentar mejor su experiencia.">
+        <div class="content">
+          <div class="eyebrow rise" style="--order:0">Premios individuales · Alex</div>
+          <div class="award-wrap rise" style="--order:1">
+            <div class="award-ribbon">Reconocimiento 02 · Alex</div>
+            <div class="award-card">
+              <div class="medal">✧</div>
+              <h3>Apoyo que abre caminos</h3>
+              <p class="reason">Cuando Pineda necesitó hacer un currículum, Alex no se quedó en un «busque en internet»: compartió una plantilla útil y explicó cómo adaptarla.</p>
+              <p class="evidence">«Use este que nos dieron en la funda a nosotros. Solo cámbiele la info» · 4 de diciembre</p>
+              <div class="award-meta"><span>Por compartir herramientas</span><span>Alex</span></div>
+              <button class="cheer" data-cheer>Celebrar este premio ♡</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11 ALEX AWARD 3 -->
+      <article class="slide" style="--bg:linear-gradient(145deg,#543a24,#30202a 60%,#120f19);--glow:#ffd27b;--accent:#ffd27b;--eyebrow:#ffe1a6" data-title="Premio para Alex: construir hablando" data-share="Premio para Alex: Elegir hablar y resolver. El 22 de noviembre escribió: 'En esta relación vamos a acostumbrar a arreglar los asuntos'. Una intención valiosa para construir confianza.">
+        <div class="content">
+          <div class="eyebrow rise" style="--order:0">Premios individuales · Alex</div>
+          <div class="award-wrap rise" style="--order:1">
+            <div class="award-ribbon">Reconocimiento 03 · Alex</div>
+            <div class="award-card">
+              <div class="medal">◇</div>
+              <h3>Elegir hablar y resolver</h3>
+              <p class="reason">Alex puso en palabras una idea importante: que los asuntos no se queden sin hablar y que ambos aprendan a resolverlos.</p>
+              <p class="evidence">«En esta relación vamos a acostumbrar a arreglar los asuntos» · 22 de noviembre</p>
+              <div class="award-meta"><span>Por apostar al diálogo</span><span>Alex</span></div>
+              <button class="cheer" data-cheer>Celebrar este premio ♡</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 12 PINEDA AWARD 1 -->
+      <article class="slide" style="--bg:linear-gradient(145deg,#602747,#321c39 62%,#140f1b);--glow:#ff75a8;--accent:#ff91ba;--eyebrow:#ffc0d7" data-title="Premio para Pineda: cuidado" data-share="Premio para Pineda: Cuidado que se nota. En WhatsApp le deseó a Alex que le fuera bien, le dijo 'Con cuidado' y después preguntó '¿Cómo le fue?' el 28 de noviembre.">
+        <div class="content">
+          <div class="eyebrow rise" style="--order:0">Premios individuales · Pineda</div>
+          <div class="award-wrap rise" style="--order:1">
+            <div class="award-ribbon">Reconocimiento 01 · Pineda</div>
+            <div class="award-card">
+              <div class="medal">♡</div>
+              <h3>Cuidado que se nota</h3>
+              <p class="reason">Pineda estuvo pendiente de cómo le iba a Alex, le deseó que tuviera cuidado y quiso saber cómo había salido su día.</p>
+              <p class="evidence">«Con cuidado» · «¿Cómo le fue?» · 28 de noviembre</p>
+              <div class="award-meta"><span>Por estar pendiente</span><span>Pineda</span></div>
+              <button class="cheer" data-cheer>Celebrar este premio ♡</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 13 PINEDA AWARD 2 -->
+      <article class="slide" style="--bg:linear-gradient(145deg,#423265,#281d48 60%,#11101b);--glow:#b99aff;--accent:#d3bcff;--eyebrow:#e1d4ff" data-title="Premio para Pineda: imaginar juntos" data-share="Premio para Pineda: Una imaginación compartida. El 27 de noviembre, cuando Alex le preguntó si alguna vez había imaginado una vida juntos, Pineda respondió que sí y describió ese futuro con una palabra: 'Felices'.">
+        <div class="content">
+          <div class="eyebrow rise" style="--order:0">Premios individuales · Pineda</div>
+          <div class="award-wrap rise" style="--order:1">
+            <div class="award-ribbon">Reconocimiento 02 · Pineda</div>
+            <div class="award-card">
+              <div class="medal">✧</div>
+              <h3>Una imaginación compartida</h3>
+              <p class="reason">Pineda dejó ver que también se había imaginado un futuro junto a Alex. No necesitó un discurso largo para describir cómo se veía: felices.</p>
+              <p class="evidence">«Aunque no lo crea, ya lo he hecho» · «Felices» · 27 de noviembre</p>
+              <div class="award-meta"><span>Por dejar ver lo que sueña</span><span>Pineda</span></div>
+              <button class="cheer" data-cheer>Celebrar este premio ♡</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 14 PINEDA AWARD 3 -->
+      <article class="slide" style="--bg:linear-gradient(145deg,#5a4523,#342333 60%,#111019);--glow:#ffd27b;--accent:#ffd27b;--eyebrow:#ffe2a8" data-title="Premio para Pineda: dar un paso" data-share="Premio para Pineda: Dar un paso a pesar del miedo. El 1 de diciembre propuso considerar un noviazgo durante diciembre para descubrir cómo funcionarían juntos, y fue sincero sobre sus temores.">
+        <div class="content">
+          <div class="eyebrow rise" style="--order:0">Premios individuales · Pineda</div>
+          <div class="award-wrap rise" style="--order:1">
+            <div class="award-ribbon">Reconocimiento 03 · Pineda</div>
+            <div class="award-card">
+              <div class="medal">✦</div>
+              <h3>Dar un paso a pesar del miedo</h3>
+              <p class="reason">Pineda se atrevió a poner sobre la mesa la posibilidad de probar un noviazgo. Habló de lo que quería y también de lo que le preocupaba.</p>
+              <p class="evidence">«Ser novios por lo que resta de diciembre» · 1 de diciembre</p>
+              <div class="award-meta"><span>Por hablar con honestidad</span><span>Pineda</span></div>
+              <button class="cheer" data-cheer>Celebrar este premio ♡</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 15 JOINT AWARD 1 -->
+      <article class="slide" style="--bg:linear-gradient(145deg,#573052,#302040 58%,#15101d);--glow:#ff75a8;--accent:#ff9cc1;--eyebrow:#ffc0d7" data-title="Premio compartido: complicidad" data-share="Premio compartido: La complicidad cotidiana. Alex y Pineda intercambiaron reels, memes, bromas y referencias que fueron formando un lenguaje propio.">
+        <div class="content center">
+          <div class="eyebrow centered rise" style="--order:0">Premios compartidos · Ambos</div>
+          <div class="award-wrap rise" style="--order:1;width:100%">
+            <div class="award-ribbon">Reconocimiento 01 · En equipo</div>
+            <div class="award-card" style="text-align:left">
+              <div class="medal">☼</div>
+              <h3>La complicidad cotidiana</h3>
+              <p class="reason">Se mandaron cosas que les hicieron pensar en el otro, compartieron bromas y fueron creando referencias que solo ustedes entienden.</p>
+              <p class="evidence">Miles de registros, muchos reels y una colección de chistes propios.</p>
+              <div class="award-meta"><span>Por encontrar alegría en lo diario</span><span>Alex + Pineda</span></div>
+              <button class="cheer" data-cheer>Celebrar este premio ♡</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 16 JOINT AWARD 2 -->
+      <article class="slide" style="--bg:linear-gradient(145deg,#244c4d,#1b3441 60%,#11101b);--glow:#7ce8e2;--accent:#9df2e9;--eyebrow:#b7fff2" data-title="Premio compartido: proyecto en equipo" data-share="Premio compartido: Primer proyecto en equipo. El 4 de diciembre Alex buscó Widgetable, compartió una invitación para criar una mascota digital y Pineda comenzó a descargar la aplicación para unirse.">
+        <div class="content center">
+          <div class="eyebrow centered rise" style="--order:0">Premios compartidos · Ambos</div>
+          <div class="award-wrap rise" style="--order:1;width:100%">
+            <div class="award-ribbon">Reconocimiento 02 · En equipo</div>
+            <div class="award-card" style="text-align:left">
+              <div class="medal">⌂</div>
+              <h3>Primer proyecto en equipo</h3>
+              <p class="reason">Alex encontró la aplicación, envió la invitación y Pineda comenzó a descargarla. Así empezó la idea de cuidar una mascota digital juntos.</p>
+              <p class="evidence">«¡Criemos una linda mascota juntos!» · 4 de diciembre</p>
+              <div class="award-meta"><span>Por crear algo entre los dos</span><span>Alex + Pineda</span></div>
+              <button class="cheer" data-cheer>Celebrar este premio ♡</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 17 FUTURE -->
+      <article class="slide" style="--bg:linear-gradient(150deg,#49254f,#241734 57%,#100d18);--glow:#ff75a8;--accent:#d9ff70;--eyebrow:#d9ff70" data-title="Una imagen de futuro" data-share="El 27 de noviembre, hablando de imaginar una vida juntos, Pineda dijo que ya lo había hecho y describió ese futuro como 'Felices'. Una frase pequeña para una imagen grande.">
+        <div class="content center">
+          <div class="eyebrow centered rise" style="--order:0">Un momento para guardar</div>
+          <div class="duo-orbit rise" style="--order:1"><div class="duo-heart">♥</div></div>
+          <div class="duo-name rise" style="--order:2">ALEX × PINEDA</div>
+          <div class="quote-card rise" style="--order:3;width:100%"><blockquote>«Felices».</blockquote><cite>La respuesta de Pineda · 27 de noviembre</cite></div>
+          <p class="subhead rise" style="--order:4;text-align:center">A veces una palabra basta para mostrar que el otro también ha imaginado algo bonito.</p>
+        </div>
+      </article>
+
+      <!-- 18 CLOSING -->
+      <article class="slide" style="--bg:linear-gradient(145deg,#3a275a,#211735 55%,#100d18);--glow:#d9ff70;--accent:#ff8eb8;--eyebrow:#d9ff70" data-title="Lo mejor está por construirse" data-share="Alex y Pineda: su historia ya tiene conversaciones, cuidado, risas, apoyo y pequeños proyectos compartidos. Que sigan construyendo una relación donde ambos puedan sentirse escuchados, respetados y queridos.">
+        <div class="content center">
+          <div class="eyebrow centered rise" style="--order:0">El cierre de esta edición</div>
+          <h2 class="headline rise" style="--order:1">Lo mejor<br>no está en las <span class="accent">cifras.</span></h2>
+          <p class="final-message rise" style="--order:2">Está en seguir <span>eligiendo</span> cuidarse, escucharse y disfrutar el camino.</p>
+          <div class="duo-orbit rise" style="--order:3;width:155px;height:155px;margin-top:27px"><div class="duo-heart" style="font-size:58px">♥</div></div>
+          <div class="pill rise" style="--order:4;margin-top:12px"><i></i>CONTINUARÁ…</div>
+          <p class="footer-note rise" style="--order:5;text-align:center">Preparado a partir de las exportaciones compartidas de Instagram y WhatsApp. Las cifras describen los archivos disponibles; los premios destacan acciones concretas observadas en sus conversaciones. Ningún número puede medir lo que sienten.</p>
+          <button class="start-btn rise" style="--order:6;margin-top:22px" id="restartBtn">Volver a vivir la historia ↻</button>
         </div>
       </article>
     </section>
-
-    <div class="controls">
-      <div class="progress" id="progress" aria-label="Progreso de la presentación"></div>
-      <div class="control-row">
-        <div class="control-left">
-          <button class="nav-btn" id="prev" type="button" aria-label="Pantalla anterior" disabled>←</button>
-          <div class="counter" id="counter">01 / 16</div>
-          <button class="nav-btn" id="next" type="button" aria-label="Pantalla siguiente">→</button>
-        </div>
-        <div class="control-right">
-          <button class="tool-btn" id="auto" type="button" title="Reproducción automática" aria-label="Activar reproducción automática">▶</button>
-          <button class="tool-btn" id="share" type="button" title="Compartir esta pantalla" aria-label="Compartir pantalla actual">↗</button>
-          <button class="tool-btn" id="save" type="button" title="Guardar esta pantalla como imagen" aria-label="Guardar pantalla como imagen">↓</button>
-        </div>
-      </div>
-    </div>
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-    <div class="modal" id="methodModal" role="dialog" aria-modal="true" aria-labelledby="methodTitle">
-      <div class="modal-panel">
-        <div class="modal-head"><div class="modal-title" id="methodTitle">Cómo se calculó este Wrapped</div><button class="close" id="methodClose" type="button" aria-label="Cerrar">×</button></div>
-        <div class="method-grid">
-          <div class="method-row"><b>1. Inspiración Spotify</b><p>Spotify crea historias distintas con métricas distintas: reproducciones, minutos, rankings, estados y patrones. Esta adaptación sigue esa lógica narrativa, pero no copia el algoritmo ni los umbrales musicales.</p></div>
-          <div class="method-row"><b>2. Instagram: 14,048 entradas</b><p>Se contaron las tarjetas de mensaje de las dos exportaciones. Había una entrada duplicada exacta entre archivos; se contó una sola vez. Se conservaron repeticiones reales dentro de cada archivo.</p></div>
-          <div class="method-row"><b>3. WhatsApp: 374 mensajes</b><p>Se contaron únicamente mensajes atribuidos a uno de los participantes. Los avisos del sistema se excluyeron. 167 mensajes contienen el marcador «Multimedia omitido». El archivo es parcial y no representa necesariamente toda la actividad de WhatsApp.</p></div>
-          <div class="method-row"><b>4. Ranking de palabras</b><p>Los números de «hahah», «amor», «así», «pues» y «aja» representan mensajes de texto propios cuyo texto extraído contiene esas expresiones; se excluyen captions de adjuntos y URLs. Las variantes de hahah se agrupan. No es una medida de sentimientos.</p></div>
-          <div class="method-row"><b>5. Meses y horarios</b><p>Se usan las fechas y horas incluidas en la exportación. Septiembre empieza el día 4 y diciembre termina el día 6. El máximo diario, los días de semana y la hora pico se calculan sobre las entradas de Instagram.</p></div>
-          <div class="method-row"><b>6. Lo que no se infiere</b><p>No se inventan minutos conversados, tiempo de lectura, sentimientos, ubicaciones físicas ni diagnósticos. «Chat Status», premios y géneros son etiquetas humorísticas/editoriales, no resultados clínicos.</p></div>
-          <div class="method-row"><b>Fuentes de diseño</b><p>Spotify 2026 Wrapped: <a class="tiny-link" href="https://newsroom.spotify.com/2026-12-02/wrapped-explained-listening-receipts/" target="_blank" rel="noopener">Wrapped Explained</a> · <a class="tiny-link" href="https://newsroom.spotify.com/2026-12-02/wrapped-listening-place-sound-status/" target="_blank" rel="noopener">Sound Status & Listening Place</a>. También se tomó como referencia el artículo que compartiste.</p></div>
-        </div>
-      </div>
-    </div>
+    <footer class="bottombar">
+      <button class="nav-btn" id="prevBtn" aria-label="Pantalla anterior" disabled><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="nav-center"><span class="page-count" id="pageCount">01 / 18</span></div>
+      <button class="next-btn" id="nextBtn">Siguiente <span aria-hidden="true">→</span></button>
+    </footer>
   </main>
 </div>
 <script>
@@ -327,232 +458,169 @@
   'use strict';
   const slides = Array.from(document.querySelectorAll('.slide'));
   const progress = document.getElementById('progress');
-  const counter = document.getElementById('counter');
-  const prev = document.getElementById('prev');
-  const next = document.getElementById('next');
-  const auto = document.getElementById('auto');
-  const share = document.getElementById('share');
-  const save = document.getElementById('save');
-  const toast = document.getElementById('toast');
-  const methodModal = document.getElementById('methodModal');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const pageCount = document.getElementById('pageCount');
+  const autoBtn = document.getElementById('autoBtn');
+  const autoIcon = document.getElementById('autoIcon');
+  const shareBtn = document.getElementById('shareBtn');
+  const story = document.querySelector('.story');
   let index = 0;
-  let timer = null;
+  let autoTimer = null;
   let autoOn = false;
-  let toastTimer = null;
-  let touchStartX = 0;
-  let touchStartY = 0;
+  let progressTimer = null;
+  const autoDuration = 6500;
 
-  const progressButtons = slides.map((slide, i) => {
+  const progressParts = slides.map((slide, i) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('aria-label', `Ir a la pantalla ${i + 1}`);
-    b.innerHTML = '<span></span>';
-    b.addEventListener('click', () => go(i));
+    const span = document.createElement('span');
+    b.appendChild(span);
+    b.addEventListener('click', () => show(i));
     progress.appendChild(b);
     return b;
   });
 
-  function showToast(message) {
-    toast.textContent = message;
-    toast.classList.add('show');
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => toast.classList.remove('show'), 2100);
-  }
-
-  function go(target) {
-    const nextIndex = Math.max(0, Math.min(slides.length - 1, target));
-    if (nextIndex === index) return;
-    slides[index].classList.remove('active');
-    slides[index].classList.toggle('exit-left', nextIndex > index);
-    const old = index;
-    index = nextIndex;
-    slides[index].classList.remove('exit-left');
-    slides[index].classList.add('active');
-    const activeContent = slides[index].querySelector('.content');
-    if (activeContent) activeContent.scrollTop = 0;
-    animateCounters(slides[index]);
-    progressButtons.forEach((b, i) => {
-      b.classList.toggle('done', i < index);
-      b.classList.toggle('current', i === index);
-      b.setAttribute('aria-current', i === index ? 'step' : 'false');
+  // Every key content element rises from the bottom when its slide enters.
+  slides.forEach(slide => {
+    const content = slide.querySelector('.content');
+    if (!content) return;
+    const elements = Array.from(content.querySelectorAll('h1,h2,h3,p,.eyebrow,.cover-mark,.cover-sticker,.cover-bottom,.big-num,.stat-label,.pill,.stat-card,.split-bar,.legend,.timeline,.time-item,.signature,.quote-card,.award-wrap,.duo-orbit,.duo-name,.final-message,.footer-note,.start-btn'));
+    elements.forEach((el, i) => {
+      if (!el.classList.contains('rise')) el.classList.add('rise');
+      if (!el.style.getPropertyValue('--order')) el.style.setProperty('--order', String(i));
     });
-    counter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
-    prev.disabled = index === 0;
-    next.disabled = index === slides.length - 1;
-    if (index === slides.length - 1) burstConfetti();
-    if (autoOn) resetAuto();
-  }
+  });
 
-  function burstConfetti() {
-    const story = document.querySelector('.story');
-    const colors = ['#d5ff55','#ff4e91','#55e8eb','#9d77ff','#ff9a53'];
-    for (let i = 0; i < 34; i++) {
-      const s = document.createElement('i');
-      s.className = 'spark';
-      s.style.left = `${12 + Math.random() * 76}%`;
-      s.style.top = `${18 + Math.random() * 62}%`;
-      s.style.setProperty('--scolor', colors[i % colors.length]);
-      s.style.setProperty('--dx', `${(Math.random() - .5) * 100}px`);
-      s.style.setProperty('--dy', `${(Math.random() - .5) * 120}px`);
-      story.appendChild(s);
-      window.setTimeout(() => s.remove(), 1300);
-    }
-  }
-
-
-  function animateCounters(slide) {
-    slide.querySelectorAll('[data-count]').forEach(el => {
-      const target = Number(el.dataset.count);
-      if (!Number.isFinite(target)) return;
-      const duration = 1050;
-      const start = performance.now();
-      function tick(now) {
-        const t = Math.min(1, (now - start) / duration);
-        const eased = 1 - Math.pow(1 - t, 4);
-        el.textContent = Math.round(target * eased).toLocaleString('en-US');
-        if (t < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
+  function updateProgress() {
+    progressParts.forEach((p, i) => {
+      p.classList.toggle('done', i < index);
+      p.classList.toggle('current', i === index);
+      p.querySelector('span').style.width = i < index ? '100%' : '0%';
     });
+    pageCount.textContent = `${String(index + 1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;
+    prevBtn.disabled = index === 0;
+    nextBtn.innerHTML = index === slides.length - 1 ? 'Volver al inicio <span aria-hidden="true">↻</span>' : 'Siguiente <span aria-hidden="true">→</span>';
   }
 
-  function nextSlide() { go(Math.min(slides.length - 1, index + 1)); }
-  function prevSlide() { go(Math.max(0, index - 1)); }
-  next.addEventListener('click', nextSlide);
-  prev.addEventListener('click', prevSlide);
-  document.querySelectorAll('[data-next]').forEach(el => el.addEventListener('click', nextSlide));
-  document.getElementById('restart').addEventListener('click', () => go(0));
+  function show(nextIndex) {
+    const target = Math.max(0, Math.min(slides.length - 1, nextIndex));
+    if (target === index && slides[index].classList.contains('active')) return;
+    const old = slides[index];
+    old.classList.remove('active');
+    old.classList.add('leaving');
+    window.setTimeout(() => old.classList.remove('leaving'), 750);
+    index = target;
+    slides.forEach((s, i) => {
+      if (i !== index) s.classList.remove('active');
+    });
+    const next = slides[index];
+    next.querySelector('.content')?.scrollTo({top:0,behavior:'instant'});
+    // Force a fresh animation sequence when a slide is revisited.
+    next.classList.remove('active');
+    void next.offsetWidth;
+    next.classList.add('active');
+    updateProgress();
+    resetAutoProgress();
+  }
+  function next(){ if(index === slides.length - 1){show(0);} else {show(index + 1);} }
+  function previous(){ if(index > 0) show(index - 1); }
+  nextBtn.addEventListener('click', next);
+  prevBtn.addEventListener('click', previous);
+  document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', next));
+  document.getElementById('restartBtn').addEventListener('click', () => { stopAuto(); show(0); });
 
-  function stopAuto() {
-    if (timer) window.clearInterval(timer);
-    timer = null;
+  function resetAutoProgress(){
+    if(!autoOn) return;
+    if(autoTimer) clearTimeout(autoTimer);
+    if(progressTimer) clearInterval(progressTimer);
+    const bar = progressParts[index].querySelector('span');
+    const start = performance.now();
+    bar.style.width = '0%';
+    progressTimer = setInterval(() => {
+      const pct = Math.min(100, ((performance.now() - start) / autoDuration) * 100);
+      bar.style.width = `${pct}%`;
+    }, 50);
+    autoTimer = setTimeout(() => {
+      if(index === slides.length - 1) stopAuto();
+      else show(index + 1);
+    }, autoDuration);
+  }
+  function startAuto(){
+    autoOn = true;
+    autoBtn.setAttribute('aria-label','Pausar reproducción automática');
+    autoIcon.innerHTML = '<path d="M8 5v14M16 5v14"/>';
+    resetAutoProgress();
+  }
+  function stopAuto(){
     autoOn = false;
-    auto.classList.remove('active');
-    auto.textContent = '▶';
-    auto.setAttribute('aria-label', 'Activar reproducción automática');
+    clearTimeout(autoTimer);clearInterval(progressTimer);
+    autoTimer = null;progressTimer = null;
+    autoBtn.setAttribute('aria-label','Activar reproducción automática');
+    autoIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+    progressParts.forEach((p,i)=>{ if(i!==index) p.querySelector('span').style.width = i<index?'100%':'0%'; });
   }
-  function resetAuto() {
-    if (timer) window.clearInterval(timer);
-    timer = window.setInterval(() => {
-      if (index >= slides.length - 1) { stopAuto(); return; }
-      nextSlide();
-    }, 6500);
+  autoBtn.addEventListener('click', () => autoOn ? stopAuto() : startAuto());
+
+  function currentShareText(){
+    const s = slides[index];
+    return `${s.dataset.title || 'Alex × Pineda'}\n${s.dataset.share || ''}\n\nAlex × Pineda · Wrapped 2026`;
   }
-  auto.addEventListener('click', () => {
-    if (autoOn) { stopAuto(); showToast('Reproducción pausada'); }
-    else {
-      autoOn = true;
-      auto.classList.add('active');
-      auto.textContent = 'Ⅱ';
-      auto.setAttribute('aria-label', 'Pausar reproducción automática');
-      resetAuto();
-      showToast('La historia se reproduce sola');
-    }
-  });
-
-  document.addEventListener('keydown', e => {
-    if (methodModal.classList.contains('open')) {
-      if (e.key === 'Escape') closeMethod();
-      return;
-    }
-    if (['ArrowRight','PageDown',' '].includes(e.key)) { e.preventDefault(); nextSlide(); }
-    if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); prevSlide(); }
-    if (e.key === 'Home') go(0);
-    if (e.key === 'End') go(slides.length - 1);
-  });
-
-  const story = document.querySelector('.story');
-  story.addEventListener('touchstart', e => {
-    touchStartX = e.changedTouches[0].clientX;
-    touchStartY = e.changedTouches[0].clientY;
-  }, {passive:true});
-  story.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    const dy = e.changedTouches[0].clientY - touchStartY;
-    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-      dx < 0 ? nextSlide() : prevSlide();
-    }
-  }, {passive:true});
-
-  function currentShareText() {
-    const slide = slides[index];
-    return `${slide.dataset.shareTitle || 'Alex × Pineda — Chat Wrapped 2026'}\n${slide.dataset.share || ''}\n\nChat Wrapped 2026 · adaptación independiente.`;
-  }
-  share.addEventListener('click', async () => {
+  shareBtn.addEventListener('click', async () => {
     const text = currentShareText();
-    try {
-      if (navigator.share) await navigator.share({title: 'Alex × Pineda — Chat Wrapped 2026', text});
-      else if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); showToast('Texto de esta pantalla copiado'); }
-      else { fallbackCopy(text); showToast('Texto de esta pantalla copiado'); }
-    } catch (err) {
-      if (err && err.name !== 'AbortError') showToast('No se pudo abrir el menú de compartir');
-    }
-  });
-  function fallbackCopy(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); } catch (_) {}
-    ta.remove();
-  }
-
-  function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 5) {
-    const words = text.split(/\s+/); let line = ''; let lines = 0;
-    for (const word of words) {
-      const test = line ? `${line} ${word}` : word;
-      if (ctx.measureText(test).width > maxWidth && line) {
-        ctx.fillText(line, x, y); y += lineHeight; line = word; lines++;
-        if (lines >= maxLines) return y;
-      } else line = test;
-    }
-    if (line && lines < maxLines) { ctx.fillText(line, x, y); y += lineHeight; }
-    return y;
-  }
-  function drawShareCard() {
-    const slide = slides[index];
-    const canvas = document.createElement('canvas');
-    canvas.width = 1080; canvas.height = 1920;
-    const ctx = canvas.getContext('2d');
-    const grad = ctx.createLinearGradient(0,0,900,1920);
-    grad.addColorStop(0,'#34204f'); grad.addColorStop(.55,'#141322'); grad.addColorStop(1,'#09090f');
-    ctx.fillStyle = grad; ctx.fillRect(0,0,1080,1920);
-    const glow = ctx.createRadialGradient(900,280,30,900,280,760);
-    glow.addColorStop(0,'rgba(255,78,145,.45)'); glow.addColorStop(1,'rgba(255,78,145,0)');
-    ctx.fillStyle = glow; ctx.fillRect(0,0,1080,1200);
-    ctx.fillStyle = '#d5ff55'; ctx.font = '500 30px monospace'; ctx.fillText('ARCHIVO COMPARTIDO · 2026',76,135);
-    ctx.fillStyle = '#ffffff'; ctx.font = '700 82px Arial';
-    let y = 360;
-    y = wrapCanvasText(ctx, slide.dataset.shareTitle || 'ALEX × PINEDA', 76, y, 910, 100, 4);
-    ctx.fillStyle = '#d5ff55'; ctx.fillRect(76,y+45,180,8);
-    ctx.fillStyle = '#e8e3ef'; ctx.font = '400 42px Arial';
-    y = wrapCanvasText(ctx, slide.dataset.share || '', 76, y+160, 900, 65, 9);
-    ctx.fillStyle = '#ffffff7f'; ctx.font = '400 25px monospace';
-    ctx.fillText('CHAT WRAPPED 2026 · ALEX HERNÁNDEZ × PINEDA',76,1790);
-    ctx.fillText(`${String(index+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`,76,1840);
-    return canvas;
-  }
-  save.addEventListener('click', () => {
-    const canvas = drawShareCard();
-    canvas.toBlob(blob => {
-      if (!blob) { showToast('No se pudo crear la imagen'); return; }
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = `chat-wrapped-alex-pineda-${String(index+1).padStart(2,'0')}.png`;
-      document.body.appendChild(a); a.click(); a.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 1500);
-      showToast('Tarjeta PNG guardada');
-    }, 'image/png');
+    try{
+      if(navigator.share){await navigator.share({title:'Alex × Pineda — Wrapped 2026',text});}
+      else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(text);shareBtn.title='Texto copiado';}
+      else {window.prompt('Copia esta pantalla:',text);}
+    }catch(err){ if(err?.name !== 'AbortError') console.warn('No se pudo compartir:',err); }
   });
 
-  function openMethod() { stopAuto(); methodModal.classList.add('open'); }
-  function closeMethod() { methodModal.classList.remove('open'); }
-  document.getElementById('methodOpen').addEventListener('click', openMethod);
-  document.getElementById('methodClose').addEventListener('click', closeMethod);
-  methodModal.addEventListener('click', e => { if (e.target === methodModal) closeMethod(); });
+  function burst(button){
+    const rect = button.getBoundingClientRect();
+    const baseX = rect.left + rect.width / 2;
+    const baseY = rect.top + rect.height / 2;
+    const colors = ['#d9ff70','#ff75a8','#7ce8e2','#ffd27b','#b99aff'];
+    for(let i=0;i<13;i++){
+      const el = document.createElement('span');
+      el.className='particle';el.textContent = i%3===0?'✦':'♥';
+      const dx = `${(Math.random()-.5)*150}px`;
+      el.style.setProperty('--x',`${baseX + (Math.random()-.5)*55}px`);
+      el.style.setProperty('--y',`${baseY + 8}px`);
+      el.style.setProperty('--dx',dx);
+      el.style.setProperty('--c',colors[i%colors.length]);
+      el.style.animationDelay = `${Math.random()*.22}s`;
+      document.body.appendChild(el);
+      setTimeout(()=>el.remove(),1700);
+    }
+    button.textContent='Premio celebrado ✓';
+    button.disabled=true;
+    button.style.opacity='.7';
+  }
+  document.querySelectorAll('[data-cheer]').forEach(b => b.addEventListener('click',()=>burst(b)));
 
-  progressButtons[0].classList.add('current');
-  progressButtons[0].setAttribute('aria-current','step');
-  counter.textContent = `01 / ${String(slides.length).padStart(2,'0')}`;
+  // Keyboard and touch controls.
+  window.addEventListener('keydown', e => {
+    if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next();}
+    if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();previous();}
+    if(e.key==='Home'){e.preventDefault();show(0);}
+    if(e.key==='End'){e.preventDefault();show(slides.length-1);}
+  });
+  let touchX=0,touchY=0;
+  story.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY;},{passive:true});
+  story.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
+    if(Math.abs(dx)>55 && Math.abs(dx)>Math.abs(dy)*1.2){dx<0?next():previous();}
+  },{passive:true});
+
+  // Clicking the left or right third advances the story; controls remain clickable.
+  story.addEventListener('click',e=>{
+    if(e.target.closest('button') || e.target.closest('.progress')) return;
+    const r=story.getBoundingClientRect();
+    const x=e.clientX-r.left;
+    if(x<r.width*.22) previous(); else if(x>r.width*.78) next();
+  });
+  updateProgress();
 })();
 </script>
 </body>
