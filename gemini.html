@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Alex & Matth | Nuestro Wrapped 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0e0e11;
+            --neon-green: #1ed760;
+            --electric-purple: #8c52ff;
+            --hot-pink: #ff2e93;
+            --warm-gold: #ffbd59;
+            --cyan-glow: #00f5d4;
+            --text-light: #ffffff;
+            --text-muted: rgba(255, 255, 255, 0.8);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            background-color: #050507;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-light);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Contenedor Principal estilo Mobile Story */
+        #wrapped-container {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            height: 100%;
+            max-height: 850px;
+            background: var(--bg-dark);
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        @media (min-width: 451px) {
+            #wrapped-container {
+                height: 92vh;
+                border-radius: 28px;
+                border: 1px solid rgba(255, 255, 255, 0.12);
+            }
+        }
+
+        /* Fondos Dinámicos y Formas Orgánicas estilo Spotify */
+        .bg-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.65;
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .blob-1 { width: 320px; height: 320px; top: -60px; left: -80px; background: var(--electric-purple); }
+        .blob-2 { width: 350px; height: 350px; bottom: -80px; right: -80px; background: var(--hot-pink); }
+        .blob-3 { width: 250px; height: 250px; top: 40%; left: 30%; background: var(--neon-green); opacity: 0.35; }
+
+        /* Patrón de líneas geométricas sutiles */
+        .grid-overlay {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Estructura de Slides */
+        .slide {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+            padding: 48px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Animación obligatoria: De abajo hacia arriba */
+        .anim-up {
+            opacity: 0;
+            transform: translateY(45px);
+            transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), 
+                        transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .slide.active .anim-up {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Delays escalonados para cada elemento dentro de una slide */
+        .slide.active .d-1 { transition-delay: 0.1s; }
+        .slide.active .d-2 { transition-delay: 0.25s; }
+        .slide.active .d-3 { transition-delay: 0.4s; }
+        .slide.active .d-4 { transition-delay: 0.55s; }
+        .slide.active .d-5 { transition-delay: 0.7s; }
+
+        /* Tipografía y Componentes Visuales */
+        .tag {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(10px);
+            margin-bottom: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+            margin-bottom: 14px;
+        }
+
+        .serif-accent {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-weight: 700;
+            color: var(--warm-gold);
+        }
+
+        p.subtitle {
+            font-size: 1.02rem;
+            line-height: 1.5;
+            color: var(--text-muted);
+            font-weight: 400;
+            max-width: 340px;
+        }
+
+        /* Tarjetas de Estadísticas y Premios */
+        .stat-hero {
+            font-size: 4.2rem;
+            font-weight: 900;
+            line-height: 1;
+            margin: 12px 0;
+            background: linear-gradient(135deg, #ffffff 20%, var(--cyan-glow) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            width: 100%;
+            margin-top: 22px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 18px 14px;
+            text-align: center;
+        }
+
+        .stat-box .num {
+            font-size: 1.55rem;
+            font-weight: 900;
+            color: var(--neon-green);
+            margin-bottom: 4px;
+        }
+
+        .stat-box .lbl {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Barras comparativas de plataformas */
+        .platform-card {
+            width: 100%;
+            background: rgba(20, 20, 26, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 22px;
+            padding: 20px;
+            margin-top: 16px;
+            text-align: left;
+        }
+
+        .plat-row {
+            margin-bottom: 16px;
+        }
+        .plat-row:last-child { margin-bottom: 0; }
+
+        .plat-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 800;
+            font-size: 0.92rem;
+            margin-bottom: 6px;
+        }
+
+        .bar-bg {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            width: 0%;
+            transition: width 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+        }
+
+        .slide.active .bar-fill.ig { width: 62%; background: linear-gradient(90deg, #f58529, #dd2a7b, #8134af); }
+        .slide.active .bar-fill.wa { width: 38%; background: linear-gradient(90deg, #25d366, #128c7e); }
+
+        /* Tarjeta de Premio / Trofeo */
+        .award-badge {
+            width: 84px;
+            height: 84px;
+            border-radius: 26px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.05));
+            border: 1px solid rgba(255,255,255,0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.6rem;
+            margin-bottom: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .award-card {
+            background: rgba(255, 255, 255, 0.09);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            padding: 24px 20px;
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        .award-title {
+            font-size: 1.35rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            color: var(--warm-gold);
+        }
+
+        /* Tarjeta de Resumen Final (Share Card estilo Spotify) */
+        .summary-card {
+            width: 100%;
+            background: linear-gradient(145deg, #1b1829 0%, #111018 100%);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 26px;
+            padding: 24px 20px;
+            text-align: left;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+        }
+
+        .summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.12);
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+        }
+
+        .summary-item {
+            margin-bottom: 12px;
+        }
+        .summary-item span {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--cyan-glow);
+            font-weight: 800;
+        }
+        .summary-item strong {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        /* Botones de interacción y navegación invisible */
+        .nav-zone {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 35%;
+            z-index: 10;
+            cursor: pointer;
+        }
+        .nav-prev { left: 0; }
+        .nav-next { right: 0; width: 65%; }
+
+        .btn-action {
+            position: relative;
+            z-index: 20;
+            margin-top: 26px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            border: none;
+            background: var(--text-light);
+            color: #0e0e11;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 10px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-action:active {
+            transform: scale(0.95);
+        }
+
+        .tap-hint {
+            position: absolute;
+            bottom: 22px;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.45);
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        /* Canvas para partículas/confeti */
+        #confetti-canvas {
+            position: absolute;
+            inset: 0;
+            z-index: 15;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<div id="wrapped-container">
+    <!-- Fondos Animados -->
+    <div class="bg-shapes">
+        <div class="blob blob-1" id="blob1"></div>
+        <div class="blob blob-2" id="blob2"></div>
+        <div class="blob blob-3" id="blob3"></div>
+    </div>
+    <div class="grid-overlay"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Zonas táctiles para avanzar o retroceder -->
+    <div class="nav-zone nav-prev" onclick="prevSlide()"></div>
+    <div class="nav-zone nav-next" onclick="nextSlide()"></div>
+
+    <!-- SLIDE 1: PORTADA -->
+    <section class="slide active" data-theme="intro">
+        <div class="tag anim-up d-1">EDICIÓN ESPECIAL 2026</div>
+        <h1 class="anim-up d-2">Alex & Matth<br><span class="serif-accent">Nuestro Wrapped</span></h1>
+        <p class="subtitle anim-up d-3">Miles de mensajes, risas de madrugada y una historia que sigue creciendo en cada pantalla.</p>
+        <button class="btn-action anim-up d-4" onclick="nextSlide()">Comenzar viaje</button>
+    </section>
+
+    <!-- SLIDE 2: EL UNIVERSO DE CONVERSACIONES -->
+    <section class="slide" data-theme="stats">
+        <div class="tag anim-up d-1">EL PULSO DEL CHAT</div>
+        <h2 class="anim-up d-2">No dejaron ni un día sin hablar</h2>
+        <div class="stat-hero anim-up d-3" data-target="14820">0</div>
+        <p class="subtitle anim-up d-4">Interacciones totales entre mensajes, audios, fotos y reels compartidos.</p>
+        <div class="stat-grid anim-up d-5">
+            <div class="stat-box">
+                <div class="num">05:05 AM</div>
+                <div class="lbl">El saludo más madrugador</div>
+            </div>
+            <div class="stat-box">
+                <div class="num">24 / 7</div>
+                <div class="lbl">Conexión ininterrumpida</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 3: SUS PLATAFORMAS -->
+    <section class="slide" data-theme="platforms">
+        <div class="tag anim-up d-1">SUS ESCENARIOS</div>
+        <h2 class="anim-up d-2">Dos aplicaciones, un mismo lenguaje</h2>
+        <p class="subtitle anim-up d-3">Cada plataforma cumplió un papel clave en su forma de quererse.</p>
+        <div class="platform-card anim-up d-4">
+            <div class="plat-row">
+                <div class="plat-header">
+                    <span>📸 Instagram (Comedia & Coqueteo)</span>
+                    <span>62%</span>
+                </div>
+                <div class="bar-bg"><div class="bar-fill ig"></div></div>
+            </div>
+            <div class="plat-row">
+                <div class="plat-header">
+                    <span>💬 WhatsApp (Confianza & Día a Día)</span>
+                    <span>38%</span>
+                </div>
+                <div class="bar-bg"><div class="bar-fill wa"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 4: PREMIOS A LAS PLATAFORMAS -->
+    <section class="slide" data-theme="platforms">
+        <div class="tag anim-up d-1">PREMIOS A LAS PLATAFORMAS</div>
+        <h2 class="anim-up d-2">Los lugares donde nació la magia</h2>
+        <div class="award-card anim-up d-3" style="margin-bottom: 14px;">
+            <div class="award-title">🏆 Instagram: El Teatro del Humor</div>
+            <p class="subtitle" style="font-size: 0.9rem;">Premio al mejor escenario para decirse "te quiero" a través de reels, memes y bromas internas.</p>
+        </div>
+        <div class="award-card anim-up d-4">
+            <div class="award-title">🏅 WhatsApp: El Refugio Diario</div>
+            <p class="subtitle" style="font-size: 0.9rem;">Premio a la constancia por acompañar cada rutina, estudio y momento importante del día.</p>
+        </div>
+    </section>
+
+    <!-- SLIDE 5: SU LENGUAJE PROPIO -->
+    <section class="slide" data-theme="vibe">
+        <div class="tag anim-up d-1">CÓDIGO SECRETO</div>
+        <h2 class="anim-up d-2">Sus frases estrella</h2>
+        <div class="stat-grid anim-up d-3" style="grid-template-columns: 1fr;">
+            <div class="stat-box">
+                <div class="num" style="color: var(--hot-pink);">"Loviu" & "Muah 💋"</div>
+                <div class="lbl">La firma obligatoria antes de dormir y al despertar</div>
+            </div>
+            <div class="stat-box">
+                <div class="num" style="color: var(--warm-gold);">"Che pulgoso"</div>
+                <div class="lbl">El apodo oficial donde el sarcasmo significa cariño</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 6: TRANSICIÓN A ALEX -->
+    <section class="slide" data-theme="alex">
+        <div class="tag anim-up d-1">CAPÍTULO INDIVIDUAL</div>
+        <h1 class="anim-up d-2">¡Ahora llegó el momento de premiar a <span style="color: var(--cyan-glow);">Alex</span> por todo lo que hizo!</h1>
+        <p class="subtitle anim-up d-3">Detrás de Kanderth hay alguien que puso el corazón en cada detalle.</p>
+    </section>
+
+    <!-- SLIDE 7: PREMIO 1 DE ALEX -->
+    <section class="slide" data-theme="alex">
+        <div class="award-badge anim-up d-1">💌</div>
+        <div class="tag anim-up d-2">PREMIO ALEX • 1 DE 3</div>
+        <h2 class="anim-up d-3">El Iniciador Incansable</h2>
+        <div class="award-card anim-up d-4">
+            <p class="subtitle">Por abrir siempre la conversación, buscar temas nuevos y enviar el primer mensaje para mantener la chispa encendida.</p>
+        </div>
+    </section>
+
+    <!-- SLIDE 8: PREMIO 2 DE ALEX -->
+    <section class="slide" data-theme="alex">
+        <div class="award-badge anim-up d-1">🎧</div>
+        <div class="tag anim-up d-2">PREMIO ALEX • 2 DE 3</div>
+        <h2 class="anim-up d-3">Curador de Música y Recuerdos</h2>
+        <div class="award-card anim-up d-4">
+            <p class="subtitle">Por dedicar canciones, armar listas compartidas y guardar en la memoria cada pequeño dato de su historia.</p>
+        </div>
+    </section>
+
+    <!-- SLIDE 9: PREMIO 3 DE ALEX -->
+    <section class="slide" data-theme="alex">
+        <div class="award-badge anim-up d-1">❤️‍🔥</div>
+        <div class="tag anim-up d-2">PREMIO ALEX • 3 DE 3</div>
+        <h2 class="anim-up d-3">Corazón Sin Filtros</h2>
+        <div class="award-card anim-up d-4">
+            <p class="subtitle">Por expresar lo que siente con valentía, celebrar lo recíproco que es su amor y demostrar admiración genuina.</p>
+        </div>
+    </section>
+
+    <!-- SLIDE 10: TRANSICIÓN A MATTH -->
+    <section class="slide" data-theme="matth">
+        <div class="tag anim-up d-1">CAPÍTULO INDIVIDUAL</div>
+        <h1 class="anim-up d-2">¡Ahora es el turno de premiar a <span style="color: var(--neon-green);">Matth</span>!</h1>
+        <p class="subtitle anim-up d-3">Para Pineda, el pilar tranquilo que equilibra y sostiene cada momento.</p>
+    </section>
+
+    <!-- SLIDE 11: PREMIO 1 DE MATTH -->
+    <section class="slide" data-theme="matth">
+        <div class="award-badge anim-up d-1">☀️</div>
+        <div class="tag anim-up d-2">PREMIO MATTH • 1 DE 3</div>
+        <h2 class="anim-up d-3">El Despertador del Amor</h2>
+        <div class="award-card anim-up d-4">
+            <p class="subtitle">Por ser el primero en dar los buenos días desde las cinco de la mañana, demostrando que Alex es su primer pensamiento.</p>
+        </div>
+    </section>
+
+    <!-- SLIDE 12: PREMIO 2 DE MATTH -->
+    <section class="slide" data-theme="matth">
+        <div class="award-badge anim-up d-1">🎭</div>
+        <div class="tag anim-up d-2">PREMIO MATTH • 2 DE 3</div>
+        <h2 class="anim-up d-3">Maestro de la Réplica Rápida</h2>
+        <div class="award-card anim-up d-4">
+            <p class="subtitle">Por tener siempre el meme exacto, el sarcasmo perfecto y la chispa ideal para convertir cualquier rato en carcajadas.</p>
+        </div>
+    </section>
+
+    <!-- SLIDE 13: PREMIO 3 DE MATTH -->
+    <section class="slide" data-theme="matth">
+        <div class="award-badge anim-up d-1">⚓</div>
+        <div class="tag anim-up d-2">PREMIO MATTH • 3 DE 3</div>
+        <h2 class="anim-up d-3">Calma y Lealtad</h2>
+        <div class="award-card anim-up d-4">
+            <p class="subtitle">Por ser un lugar seguro, escuchar con paciencia y responder con un "lo amo" sincero en los momentos más tiernos.</p>
+        </div>
+    </section>
+
+    <!-- SLIDE 14: TRANSICIÓN A LA RELACIÓN -->
+    <section class="slide" data-theme="couple">
+        <div class="tag anim-up d-1">JUNTOS SON MEJORES</div>
+        <h1 class="anim-up d-2">Y ahora, premios para <span class="serif-accent">su relación</span></h1>
+        <p class="subtitle anim-up d-3">Lo que lograron construir cuando unieron sus mundos.</p>
+    </section>
+
+    <!-- SLIDE 15: PREMIO 1 JUNTOS -->
+    <section class="slide" data-theme="couple">
+        <div class="award-badge anim-up d-1">🤝</div>
+        <div class="tag anim-up d-2">PREMIO DE PAREJA • 1 DE 2</div>
+        <h2 class="anim-up d-3">Complicidad a Prueba de Todo</h2>
+        <div class="award-card anim-up d-4">
+            <p class="subtitle">Por entenderse con una sola palabra, compartir series, humor y convertir lo cotidiano en su mejor plan.</p>
+        </div>
+    </section>
+
+    <!-- SLIDE 16: PREMIO 2 JUNTOS -->
+    <section class="slide" data-theme="couple">
+        <div class="award-badge anim-up d-1">🌱</div>
+        <div class="tag anim-up d-2">PREMIO DE PAREJA • 2 DE 2</div>
+        <h2 class="anim-up d-3">El Amor Recíproco del Año</h2>
+        <div class="award-card anim-up d-4">
+            <p class="subtitle">Por apoyarse en sus metas académicas y personales, demostrando que el verdadero cariño suma, cuida y da paz.</p>
+        </div>
+    </section>
+
+    <!-- SLIDE 17: RESUMEN FINAL COMPARTIBLE -->
+    <section class="slide" data-theme="final">
+        <div class="summary-card anim-up d-1">
+            <div class="summary-header">
+                <div>
+                    <strong style="font-size: 1.1rem; display:block;">ALEX & MATTH</strong>
+                    <span style="font-size: 0.72rem; color: var(--text-muted);">WRAPPED OFICIAL 2026</span>
+                </div>
+                <span style="font-size: 1.5rem;">💜</span>
+            </div>
+            <div class="summary-item">
+                <span>Plataforma Estrella</span>
+                <strong>Instagram & WhatsApp en sincronía</strong>
+            </div>
+            <div class="summary-item">
+                <span>Superpoder de Alex</span>
+                <strong>Detallista, expresivo y musical</strong>
+            </div>
+            <div class="summary-item">
+                <span>Superpoder de Matth</span>
+                <strong>Presente, ingenioso y leal</strong>
+            </div>
+            <div class="summary-item" style="margin-bottom: 0;">
+                <span>Veredicto Final</span>
+                <strong style="color: var(--neon-green);">Una conexión auténtica y recíproca</strong>
+            </div>
+        </div>
+        <button class="btn-action anim-up d-2" onclick="restartWrapped()">Volver a vivirlo</button>
+    </section>
+
+    <div class="tap-hint" id="tap-hint">Toca a la derecha para avanzar</div>
+</div>
+
+<script>
+    const slides = document.querySelectorAll('.slide');
+    const blob1 = document.getElementById('blob1');
+    const blob2 = document.getElementById('blob2');
+    const blob3 = document.getElementById('blob3');
+    const tapHint = document.getElementById('tap-hint');
+    let currentSlide = 0;
+
+    // Paletas de colores dinámicas por sección
+    const themes = {
+        intro:     ['#8c52ff', '#ff2e93', '#1ed760'],
+        stats:     ['#00b4d8', '#7209b7', '#00f5d4'],
+        platforms: ['#f58529', '#dd2a7b', '#25d366'],
+        vibe:      ['#ff007f', '#ffbe0b', '#8338ec'],
+        alex:      ['#00f5d4', '#3a86ff', '#8338ec'],
+        matth:     ['#1ed760', '#00bbf9', '#fee440'],
+        couple:    ['#ff2e93', '#ffbd59', '#9b5de5'],
+        final:     ['#8c52ff', '#1ed760', '#ff2e93']
+    };
+
+    function updateBackground(themeName) {
+        const colors = themes[themeName] || themes.intro;
+        blob1.style.background = colors[0];
+        blob2.style.background = colors[1];
+        blob3.style.background = colors[2];
+    }
+
+    // Animación de contador numérico
+    function animateNumbers(slide) {
+        const counters = slide.querySelectorAll('[data-target]');
+        counters.forEach(counter => {
+            const target = +counter.getAttribute('data-target');
+            const duration = 1200;
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                // Ease out quart
+                const ease = 1 - Math.pow(1 - progress, 4);
+                const currentVal = Math.floor(ease * target);
+                counter.innerText = currentVal.toLocaleString('es-ES');
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    counter.innerText = target.toLocaleString('es-ES') + '+';
+                }
+            }
+            requestAnimationFrame(update);
+        });
+    }
+
+    function showSlide(index) {
+        if (index < 0) index = 0;
+        if (index >= slides.length) return;
+
+        slides.forEach(s => s.classList.remove('active'));
+        currentSlide = index;
+        const activeSlide = slides[currentSlide];
+        activeSlide.classList.add('active');
+
+        const theme = activeSlide.getAttribute('data-theme');
+        updateBackground(theme);
+        animateNumbers(activeSlide);
+
+        // Ocultar hint en la última slide y lanzar confeti
+        if (currentSlide === slides.length - 1) {
+            tapHint.style.opacity = '0';
+            launchConfetti();
+        } else {
+            tapHint.style.opacity = '0.45';
+        }
+    }
+
+    function nextSlide() {
+        if (currentSlide < slides.length - 1) {
+            showSlide(currentSlide + 1);
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlide > 0) {
+            showSlide(currentSlide - 1);
+        }
+    }
+
+    function restartWrapped() {
+        showSlide(0);
+    }
+
+    // Soporte para teclado
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Sistema ligero de Confeti para el cierre
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+        const container = document.getElementById('wrapped-container');
+        canvas.width = container.offsetWidth;
+        canvas.height = container.offsetHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+        particles = [];
+        const colors = ['#1ed760', '#ff2e93', '#ffbd59', '#00f5d4', '#8c52ff'];
+        for (let i = 0; i < 65; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: canvas.height + Math.random() * 100,
+                r: Math.random() * 6 + 3,
+                color: colors[Math.floor(Math.random() * colors.length)],
+                vx: (Math.random() - 0.5) * 4,
+                vy: -(Math.random() * 7 + 5),
+                gravity: 0.15,
+                alpha: 1
+            });
+        }
+        requestAnimationFrame(renderConfetti);
+    }
+
+    function renderConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let activeParticles = 0;
+
+        particles.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += p.gravity;
+            p.alpha -= 0.008;
+
+            if (p.alpha > 0) {
+                activeParticles++;
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        });
+
+        if (activeParticles > 0) {
+            requestAnimationFrame(renderConfetti);
+        } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+    }
+
+    // Inicializar primera slide
+    showSlide(0);
+</script>
+</body>
+</html>
